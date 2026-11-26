@@ -23,6 +23,8 @@ ui:
   courses: 이수 과목
   language: 언어 선택
   view_detail: 경력기술서에서 보기
+  print_footer_career: 이력서 및 경력기술서
+  print_next: 경력기술서는 다음 쪽부터 이어집니다 →
   blocks:
     overview: 개요
     problem: 문제

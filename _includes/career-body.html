@@ -1,11 +1,14 @@
 {% assign cb = include.r %}
 {% assign cb_ui = cb.ui %}
 {%- comment -%}
-  Printed only: the Resume tab up to Education goes in front, so saving
-  this tab as PDF gives the full "resume + career description" file for applications.
+  Printed only: the Resume tab goes in front, so saving this tab as PDF gives the full
+  "resume + career description" file for applications. The closing note tells readers
+  of page 1 that more follows; it says "next page", not a number, so it stays true
+  if the resume part ever grows past one page.
 {%- endcomment -%}
 <div class="print-only">
   {% include about-body.html r=cb compact=true %}
+  <p class="print-next">{{ cb_ui.print_next }}</p>
 </div>
 
 {%- comment -%}

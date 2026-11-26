@@ -26,9 +26,16 @@
     return document.querySelector('.l-' + lang + ' .view-' + view + ' ' + selector);
   }
 
+  // Tab title, plus the printed footer text, which CSS can't switch by language on its own.
+  var footerStyle = document.createElement('style');
+  document.head.appendChild(footerStyle);
+
   function updateTitle() {
-    var title = root.getAttribute('data-title-' + currentLang() + '-' + currentView());
+    var key = currentLang() + '-' + currentView();
+    var title = root.getAttribute('data-title-' + key);
     if (title) document.title = title;
+    var footer = root.getAttribute('data-footer-' + key) || '';
+    footerStyle.textContent = '@page { @bottom-left { content: ' + JSON.stringify(footer) + '; } }';
   }
 
   function syncControls() {
@@ -153,6 +160,7 @@
   window.addEventListener('hashchange', onHistoryChange);
 
   syncControls();
+  updateTitle();
 
   // Opened from a shared link such as /#career-jinhaksa.
   var initial = parseHash();

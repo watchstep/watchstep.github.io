@@ -6,7 +6,9 @@ layout: null
 <!DOCTYPE html>
 <html lang="ko" data-lang="ko"
   data-title-ko-resume="{{ ko.meta.titles.about | escape }}" data-title-ko-career="{{ ko.meta.titles.career | escape }}"
-  data-title-en-resume="{{ en.meta.titles.about | escape }}" data-title-en-career="{{ en.meta.titles.career | escape }}">
+  data-title-en-resume="{{ en.meta.titles.about | escape }}" data-title-en-career="{{ en.meta.titles.career | escape }}"
+  data-footer-ko-resume="{{ ko.profile.name | append: ' · ' | append: ko.ui.nav_about | escape }}" data-footer-ko-career="{{ ko.profile.name | append: ' · ' | append: ko.ui.print_footer_career | escape }}"
+  data-footer-en-resume="{{ en.profile.name | append: ' · ' | append: en.ui.nav_about | escape }}" data-footer-en-career="{{ en.profile.name | append: ' · ' | append: en.ui.print_footer_career | escape }}">
   {% include head.html title=ko.meta.titles.about description=ko.meta.description %}
   <body>
     <main class="container">

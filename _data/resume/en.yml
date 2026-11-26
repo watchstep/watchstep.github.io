@@ -23,6 +23,8 @@ ui:
   courses: Coursework
   language: Language
   view_detail: View in career description
+  print_footer_career: Resume and Career Description
+  print_next: Career Description continues on the next page →
   blocks:
     overview: Overview
     problem: Problem

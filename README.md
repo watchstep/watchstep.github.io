@@ -204,6 +204,10 @@ Select the language, then click the `$ watch --your-step > resume.pdf` button at
 
 The browser names the saved file after the page title, for example `김주의 — 경력기술서.pdf`, not `resume.pdf`.
 
+Every printed page has a footer with the name and document on the left and `page / total` on the right. Page numbers are counted at print time, so they stay correct as entries are added. They print in Chrome and Edge; Safari and Firefox leave them out.
+
+The first page of the application file ends with "경력기술서는 다음 쪽부터 이어집니다 →" so readers know more follows. It says "next page" rather than a number, so it stays true if the resume part grows past one page.
+
 ## Moving the resume to Google Docs
 
 1. Open the page and select the language and tab.

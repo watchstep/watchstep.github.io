@@ -11,8 +11,22 @@
   --period-col: 10.5rem;
 }
 
+/* Printed pages: "1 / 7" bottom right on every page. The bottom-left text
+   ("김주의 · 이력서 및 경력기술서") follows the language and tab and is set by site.js.
+   Page margin boxes print in Chrome and Edge; other browsers leave them out. */
 @page {
-  margin: 1.4cm;
+  margin: 1.4cm 1.4cm 1.7cm;
+
+  @bottom-left {
+    color: #8d8d8d;
+    font: 9px ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+  }
+
+  @bottom-right {
+    content: counter(page) " / " counter(pages);
+    color: #8d8d8d;
+    font: 9px ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+  }
 }
 
 /* Only the selected language is shown, printed, and copied. Korean is the no-JS default. */
@@ -809,7 +823,16 @@ html[data-lang="en"] .lang-switch [data-set-lang="en"] {
   /* Slightly smaller and tighter so the resume part fits on the first page
      (English wraps more than Korean). */
   .print-only {
-    zoom: 0.92;
+    zoom: 0.9;
+  }
+
+  .print-next {
+    margin-top: 0.8rem;
+    padding-top: 0.4rem;
+    border-top: 1px dashed #d6d6d6;
+    color: var(--muted);
+    font-size: 0.8rem;
+    text-align: right;
   }
 
   .print-only .intro {
