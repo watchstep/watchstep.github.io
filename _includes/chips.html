@@ -1,0 +1,9 @@
+{%- comment -%}
+  Tech stack chips. The label and the commas are visually hidden but stay in the text,
+  so screen readers and a paste into Google Docs read "Tech stack: A, B, C".
+{%- endcomment -%}
+<p class="chips"><span class="vh">{{ include.label }}: </span>
+  {%- for item in include.items -%}
+  <span class="chip">{{ item }}</span>{% unless forloop.last %}<span class="vh">, </span>{% endunless %}
+  {%- endfor -%}
+</p>

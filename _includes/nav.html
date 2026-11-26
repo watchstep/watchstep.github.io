@@ -1,0 +1,17 @@
+{% assign nav_ko = site.data.resume.ko.ui %}
+{% assign nav_en = site.data.resume.en.ui %}
+<nav class="topnav">
+  <div class="topnav-links">
+    <a href="{{ site.baseurl }}/"{% if page.page_key == "about" %} aria-current="page"{% endif %}>
+      <span class="l-ko">{{ nav_ko.nav_about }}</span><span class="l-en">{{ nav_en.nav_about }}</span>
+    </a>
+    <a href="{{ site.baseurl }}/career/"{% if page.page_key == "career" %} aria-current="page"{% endif %}>
+      <span class="l-ko">{{ nav_ko.nav_career }}</span><span class="l-en">{{ nav_en.nav_career }}</span>
+    </a>
+  </div>
+  <div class="lang-switch" role="group" aria-label="{{ nav_ko.language }} / {{ nav_en.language }}">
+    <button type="button" data-set-lang="ko" lang="ko">KO</button>
+    <span aria-hidden="true">/</span>
+    <button type="button" data-set-lang="en" lang="en">EN</button>
+  </div>
+</nav>

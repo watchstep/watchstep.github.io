@@ -1,0 +1,25 @@
+{%- comment -%}
+  A project in the career details page. Works for experience projects (team, links)
+  and side projects (context, url).
+{%- endcomment -%}
+{%- assign pj = include.project -%}
+{%- assign pj_ui = include.ui -%}
+<article class="project">
+  <h3 class="project-title">{{ pj.title }}</h3>
+  <p class="project-meta">{{ pj.period }}{% if pj.team %} · {{ pj.team }}{% elsif pj.context %} · {{ pj.context }}{% endif %}</p>
+  {%- if pj.links %}
+  <p class="project-links">
+    {%- for link in pj.links -%}
+    <a href="{{ link.url }}" target="_blank" rel="noopener noreferrer">{{ link.label }}</a>{% unless forloop.last %}<span class="link-sep"> · </span>{% endunless %}
+    {%- endfor -%}
+  </p>
+  {%- elsif pj.url %}
+  {% include link-line.html url=pj.url %}
+  {%- endif %}
+  {%- if pj.stack %}
+  {% include chips.html items=pj.stack label=pj_ui.blocks.stack %}
+  {%- endif %}
+  {%- for blk in pj.blocks %}
+  {% include block.html block=blk ui=pj_ui %}
+  {%- endfor %}
+</article>

@@ -1,0 +1,11 @@
+{%- comment -%} Contact links with icons. `icon` must match a name in svg.html. {%- endcomment -%}
+<ul class="contacts">
+  {%- for contact in include.contacts %}
+  <li>
+    <a href="{{ contact.url }}"{% unless contact.url contains "mailto:" %} target="_blank" rel="noopener noreferrer"{% endunless %}>
+      {%- include svg.html icon_name=contact.icon -%}
+      <span>{{ contact.label }}</span>
+    </a>
+  </li>
+  {%- endfor %}
+</ul>

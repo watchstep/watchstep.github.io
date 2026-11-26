@@ -1,0 +1,8 @@
+{%- comment -%} A single external link shown as its address without the scheme or trailing slash. {%- endcomment -%}
+{%- assign ll_label = include.url | remove_first: "https://" | remove_first: "http://" -%}
+{%- assign ll_last = ll_label | slice: -1 -%}
+{%- if ll_last == "/" -%}
+  {%- assign ll_len = ll_label.size | minus: 1 -%}
+  {%- assign ll_label = ll_label | slice: 0, ll_len -%}
+{%- endif -%}
+<p class="project-links"><a href="{{ include.url }}" target="_blank" rel="noopener noreferrer">{{ ll_label }}</a></p>

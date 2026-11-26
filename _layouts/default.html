@@ -1,11 +1,23 @@
 ---
 layout: null
 ---
+{%- assign page_key = page.page_key | default: "about" -%}
+{%- assign ko = site.data.resume.ko -%}
+{%- assign en = site.data.resume.en -%}
+{%- assign title_ko = ko.meta.titles[page_key] -%}
+{%- assign title_en = en.meta.titles[page_key] -%}
 <!DOCTYPE html>
-<html lang="{% if page.lang == 'kr' %}ko{% else %}en{% endif %}">
-  {% include header.html %}
+<html lang="ko" data-lang="ko" data-title-ko="{{ title_ko | escape }}" data-title-en="{{ title_en | escape }}">
+  {% include head.html title=title_ko description=ko.meta.description %}
   <body>
-  {{ content }}
-  {% include footer.html %}
+    <main class="container">
+      {% include nav.html %}
+      {{ content }}
+    </main>
+    <button type="button" class="pdf-button" onclick="window.print()">
+      <span class="prompt" aria-hidden="true"><span class="prompt-sign">$</span> <span class="prompt-cmd">watch --your-step </span><span class="prompt-out">&gt; resume.pdf</span><span class="prompt-cursor"></span></span>
+      <span class="vh l-ko">{{ ko.ui.pdf }}</span><span class="vh l-en">{{ en.ui.pdf }}</span>
+    </button>
+    <script src="{{ site.baseurl }}/assets/js/lang.js" defer></script>
   </body>
 </html>

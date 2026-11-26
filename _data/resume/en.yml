@@ -1,82 +1,369 @@
-# English resume -> https://watchstep.site/
-# Same structure as kr.yml. See README.md for how to add an entry.
-title: watchstep's resume
-name: Juii Kim
-jobtitle: AI Engineer
-about:
-  - Aspiring AI Engineer with continuous learning and creative problem-solving.
-  - Eager to contribute to innovative projects and grow alongside talented professionals.
-contact:
-  - name: email
-    url: mailto:cathy033077@gmail.com
-  - name: github
-    url: https://github.com/watchstep
-  - name: linkedin
-    url: https://www.linkedin.com/in/watchstep
-work_experience:
-  - title: AI Engineer
-    org: JINHAKSA (CATCH)
-    url: https://www.linkedin.com/company/catchjob/
-    duration: Jan 2025 - Present
-    description: Working in the AI Team at JINHAKSA, developing AI-powered solutions including talent-job matching systems for the CATCH platform
-    highlights:
-      - Designed and built single-agent system for automated company domain data generation
-      - Optimized HR talent matching model performance through experimentation with scoring combinations for the Talent Pick service
-      - Refactored codebase improving maintainability and readability
-      - Developed AI-powered services using prompt engineering and closed-model APIs
+# English resume -> https://watchstep.site/ (EN)
+# Same structure as ko.yml. When you add or reorder an entry, update ko.yml too.
+# See README.md for the field reference.
+
+meta:
+  titles:
+    about: Juii Kim — Resume
+    career: Juii Kim — Career details
+  description: Resume and career details of Juii Kim, AI engineer
+
+ui:
+  nav_about: About
+  nav_career: Career details
+  experience: Experience
+  education: Education
+  projects: Projects
+  activities: Activities
+  view_all: View all career details →
+  back: ← Back to about
+  pdf: Save PDF
+  career_heading: Career details
+  gpa: GPA
+  courses: Coursework
+  language: Language
+  blocks:
+    overview: Overview
+    problem: Problem
+    action: Action
+    result: Result
+    work: Work
+    stack: Tech stack
+
+profile:
+  name: Juii Kim
+  role: AI Engineer · AI services and data analysis
+  contacts:
+    - icon: email
+      label: cathy033077@gmail.com
+      url: mailto:cathy033077@gmail.com
+    - icon: github
+      label: github.com/watchstep
+      url: https://github.com/watchstep
+    - icon: blog
+      label: blog.watchstep.site
+      url: https://blog.watchstep.site/
+  intro:
+    - I'm an AI engineer who turns ambiguous problems into concrete ones and solves them with LLMs.
+    - I found that a medical chatbot left parts of patients' records out of its answers, and redesigned how it retrieves documents.
+    - At JINHAKSA, I designed an LLM pipeline that analyzes companies' business areas consistently, and used it to generate business-area data for about 13,000 companies.
+
+experience:
+  - org: Yonsei University MLAI Lab
+    role: Student Researcher
+    period: Jul 2026 — Present
+    summary: Research project for the Korea AI Safety Institute (AISI) on medical AI risk mechanisms and scenario-based risk modeling
+    projects:
+      - title: Medical AI risk mechanism analysis and scenario-based risk modeling
+        period: Jul 2026 — Present
+        team: 3-person team, research and implementation
+        links:
+          - label: ai-risk-scenario.vercel.app
+            url: https://ai-risk-scenario.vercel.app/
+          - label: synthesized-ai-risk-scenario.vercel.app
+            url: https://synthesized-ai-risk-scenario.vercel.app/
+        stack: [Python, NumPy, "Agent Skills (Codex · Claude Code)"]
+        blocks:
+          - type: overview
+            items:
+              - Industry–academia research project with the Korea AI Safety Institute (AISI).
+              - <b>Turned risks that can arise from using AI in clinical settings into concrete scenarios</b>, and <b>analyzed potential harm through simulation</b>.
+          - type: problem
+            items:
+              - Existing medical AI evaluation focuses on model performance, which makes it hard to see risks that depend on how the AI is actually used.
+          - type: action
+            heading: Structured the scenarios and automated everything from evidence review and synthesis to simulation with Agent Skills, to quantify the risk of AI use.
+            steps:
+              - heading: 1) Scenario generation
+                items:
+                  - Needed a consistent way to describe many different medical AI use contexts.
+                  - Structured scenarios around six factors, including disease, purpose of use, and user.
+                  - Spelled out the causal path from AI use in the clinic to patient harm.
+              - heading: 2) Scenario validation
+                items:
+                  - Each scenario's clinical validity and likelihood of risk had to be checked against evidence.
+                  - To automate the evidence review, defined review criteria and recorded the reference, the cited passage, and the reason for citing it.
+              - heading: 3) Scenario synthesis
+                items:
+                  - Defining risk-path attributes one scenario at a time made it hard to synthesize new scenarios on a consistent basis.
+                  - Defined shared synthesis attributes such as age and AI literacy.
+                  - Kept each scenario's core risk path and changed only one attribute at a time.
+                  - Synthesized scenarios that assume future AI capabilities, to cover risks that persist as the technology improves.
+              - heading: 4) Simulation conversion and runs
+                items:
+                  - Narrative scenarios cannot quantitatively compare patient harm with and without AI.
+                  - Converted them into node-edge, parameter-based simulation models.
+                  - Estimated the probability of harm with Monte Carlo simulation.
+          - type: result
+            items:
+              - Generated 375 risk scenarios from 675 candidates after evidence review.
+              - Built 2,000 synthetic scenarios, 1,500 general and 500 assuming future AI.
+              - Simulated glaucoma and depression scenarios to quantify how AI use changes risk.
+              - "Severe glaucoma: estimated 10-year incidence of visual disability at 31.9% without AI and 30.9% with current-level AI."
+              - "Major depressive disorder: estimated 6-month suicide attempt rate at 22.14% without AI, 18.47% with appropriate AI use, and 24.19% with AI misuse."
+
+  - org: Myeongil Yonsei Internal Medicine Clinic
+    role: Contract developer
+    period: Apr 2026 — Jun 2026
+    summary: Designed and built a KakaoTalk AI chatbot that answers questions about patients' medical records
+    projects:
+      - title: KakaoTalk AI chatbot over medical documents
+        period: Apr 2026 — Jun 2026
+        team: Contract for an internal medicine clinic · requirements, design, development, deployment
+        stack: [Python, Kakao OpenBuilder Skill, FastAPI, Firestore, Gemini API, Google Cloud Run]
+        blocks:
+          - type: overview
+            items:
+              - A chatbot that lets patients look up and ask about their own medical documents in KakaoTalk.
+          - type: problem
+            suffix: "1"
+            items:
+              - Patients often asked how to read years of accumulated checkup results, and answering each one was a burden for the doctor.
+              - For a quick first version, I used RAG over Gemini File Search, which splits documents into chunks. Because of the chunking, <b>questions spanning long periods missed parts of the record</b>, and <b>answers could not reflect the full context</b>.
+          - type: action
+            heading: Document-level RAG with a metadata index
+            items:
+              - Borrowing the idea from the <b>LLM Wiki</b> approach, <b>extracted key facts from each document into metadata ahead of time</b>.
+              - Gemini first picks the documents that match the current question and conversation from that metadata, then <b>reads the full original document</b>.
+              - In short, replaced brute-force search with a metadata check that references only the one original document needed.
+          - type: problem
+            suffix: "2"
+            items:
+              - <b>Access had to be limited to each patient's own documents</b>.
+              - Answers could also <b>expose personal information from the documents</b>, and markdown output was hard to read in KakaoTalk.
+          - type: action
+            heading: Privacy and usability
+            items:
+              - <b>Blocked questions asking for personal information at the document selection step</b>, and told the model in the prompt to keep personal information out of answers.
+              - Patients enter their name and date of birth in KakaoTalk, which is checked against registered patient data. Kakao user IDs keep the verified state and <b>block access to other patients' documents</b>.
+              - Defined an output format that reads well in KakaoTalk instead of markdown, with the source document noted.
+              - Built an admin web dashboard showing user questions, answers, and processing status.
+          - type: result
+            items:
+              - The bot now finds test results that earlier answers missed, and explains how they changed across checkups.
+              - Compared answers before and after the change, and checked them against the originals with the doctor to improve accuracy.
+
+  - org: JINHAKSA AI Team
+    role: AI Engineer
+    note: converted to full-time after a hiring-track internship
+    period: Jan 2025 — Dec 2025
+    summary: Planned and built AI services for CATCH, JINHAKSA's hiring platform
+    projects:
+      - title: LLM pipeline for analyzing companies' business areas and competitors
+        period: Jun 2025 — Aug 2025
+        team: Solo
+        stack: [Python, Gemini API, Google Cloud Monitoring, Pandas]
+        blocks:
+          - type: problem
+            suffix: "1"
+            heading: Missing business areas and inconsistent classification
+            items:
+              - Industry codes and product or service lists missed the individual businesses of companies that run several.
+              - Classifying by org chart worked for some large companies but could not be applied consistently to small and mid-sized ones.
+          - type: action
+            heading: Set criteria for identifying business areas, and built an LLM pipeline that analyzes them from web sources from several perspectives
+            items:
+              - <b>Gave the LLM expert roles for finance, customers, and technology</b> to analyze business areas from each perspective.
+              - Defined criteria per expert role, and kept a business area only when at least two of the three perspectives agreed.
+              - Used Google Search Grounding so each expert collected different web sources and based its analysis on them.
+          - type: problem
+            suffix: "2"
+            heading: API cost and progress tracking for large-scale generation
+            items:
+              - Google Search Grounding bills per search query on top of normal token usage. <b>That cost was relatively high and needed to be managed</b>.
+              - Data for about 13,000 companies had to be generated reliably, with none missed.
+          - type: action
+            heading: Usage monitoring and automated generation
+            items:
+              - Built automatic lookups of daily cumulative Search Grounding usage with Google Cloud Monitoring.
+              - Stopped jobs automatically near the daily free quota to avoid extra charges.
+              - Recorded each company's processing state as a checkpoint, so reruns resume from unprocessed companies.
+          - type: result
+            items:
+              - The business team confirmed the output was usable in practice.
+              - Given only a company name, the pipeline identifies business areas and analyzes competitors in each.
+              - Kept Gemini Grounding API cost down, <b>about 85% (roughly KRW 1.1 million) below the projected maximum for about 13,000 companies</b>.
+
+      - title: Ranking logic upgrade for Talent Pick, an AI direct-sourcing service
+        period: Jan 2025 — May 2025
+        team: 2-person team, service development
+        stack: [SQL, Neo4j, Python, Pandas, NumPy, scikit-learn]
+        blocks:
+          - type: overview
+            items:
+              - Scores how well a resume fits a job posting's requirements (role experience, industry, years of experience).
+              - Recommends the best-fitting candidates for each posting based on that score.
+          - type: problem
+            suffix: "1"
+            heading: Scores skewed by the number of search hits
+            items:
+              - Resumes with many similar hits simply accumulated cosine similarity scores, and ranked above their real fit.
+          - type: action
+            items:
+              - Compared log, power, and quantile transforms and clipping, and applied a log transform that keeps the order of scores while shrinking the accumulated gaps.
+          - type: problem
+            suffix: "2"
+            heading: Weights distorted by different score scales
+            items:
+              - Role, industry, and seniority scores used different scales, so the raw size of a score affected the final rank more than the configured weights.
+          - type: action
+            items:
+              - To keep both order and spacing, min-max normalized the role and industry scores, and mapped the seniority score to 0–100.
+              - Then combined them as a weighted sum by importance.
+          - type: result
+            items:
+              - Fit, previously judged qualitatively, is now measured quantitatively.
+              - The new ranking improved NDCG in offline evaluation and the quality of top recommendations.
+              - Shipped the new ranking logic to the production service.
+
+      - title: Korean–English code-mixing dataset and embedding model evaluation
+        period: Sep 2025
+        team: Solo
+        links:
+          - label: huggingface.co/datasets/watchstep/ko-en-code-mixing-sts
+            url: https://huggingface.co/datasets/watchstep/ko-en-code-mixing-sts
+        stack: [Python, Kiwi (kiwipiepy), "Embedding APIs (Gemini · OpenAI · Voyage AI · Upstage)", Pandas, scikit-learn, Hugging Face]
+        blocks:
+          - type: overview
+            items:
+              - Replaced some Korean expressions in an existing STS (Semantic Textual Similarity) dataset with English to build code-mixing evaluation data, and compared performance before and after mixing.
+          - type: problem
+            items:
+              - Korean resumes mix in English technical terms all the time, but Korean-only embedding benchmarks could not show how models perform on real resume data.
+          - type: action
+            suffix: "1"
+            heading: Dataset construction and quality checks
+            items:
+              - Used the <a href="https://huggingface.co/datasets/mteb/KLUE-STS" target="_blank" rel="noopener noreferrer">KLUE-STS</a> dataset of sentence pairs with similarity scores.
+              - Used Kiwi morphological analysis to pick only words that can be swapped into English without changing the meaning (nouns, conjunctive adverbs, interjections).
+              - <b>Checked that generated sentences kept their meaning</b>, using a cosine similarity of 0.8 or higher to the original.
+          - type: action
+            suffix: "2"
+            heading: Embedding model evaluation on the new dataset
+            items:
+              - Compared embedding models from OpenAI, Google, Voyage AI, and Upstage on quality, cost, and latency.
+              - Compared STS performance per model, and analyzed how it changes with the number of English substitutions.
+          - type: result
+            items:
+              - Recommended gemini-embedding-001 as the candidate model for the service, weighing quality, cost, and latency.
+              - <b>Released the Korean–English code-mixing STS dataset on Hugging Face</b> (340+ downloads).
+
 education:
-  - university: Yonsei University
-    duration: Mar 2020 - Feb 2025
-    location: Seoul, South Korea
-    major: Double Major in Library and Information Science and Applied Statistics
-    gpa: 3.92 / 4.3
-extracurricular_activities:
-  - title: PoolC
-    url: https://poolc.org/
-    duration: Mar 2021 - Aug 2023
-    about: Yonsei University Programming Club
-    highlights:
-      - Organized club activities and led a Flutter basics seminar
-  - title: YAI (Yonsei Artificial Intelligence)
-    url: https://y-ai.notion.site/
-    duration: Jul 2022 - Aug 2024
-    about: Yonsei University AI Society
-    highlights:
-      - 10-13th Cohort Member
-      - Joined NLP Paper and GNN research teams
-  - title: GDSC Yonsei
-    duration: Sep 2022 - Mar 2023
-    about: Google Developer Student Club
-    highlights:
-      - Led Flutter development team and participated in ML projects
-      - Participated in the Solution Challenge 2023 and advanced to the Top 10
-  - title: Boostcamp AI Tech 5th
-    duration: Mar 2023 - Aug 2023
-    about: by Naver Connect Foundation
-    highlights:
-      - Completed the Recommender System Track
+  - school: Yonsei University
+    major: B.A. in Applied Statistics and Library and Information Science (double major)
+    period: Mar 2020 — Feb 2025
+    gpa: 3.92 / 4.30
+    courses: Reinforcement Learning, Introduction to Deep Learning, Generative Models, Text Information Processing, Linear Algebra, Statistical Methods, Mathematical Statistics, and more
+
 projects:
-  - title: Retrieval-Optimized Sentence/Paragraph Embeddings
-    url: https://github.com/watchstep/rerank
-    duration: Sep 2023 - Nov 2023
-    about: YAI Industry-Academia Collaboration Project with Linq
-    description: "Engaged in a collaborative project between YAI and Linq, investigating the Effective Application of LLaMA2 in Information Retrieval: A Comparative Study with BERT and T5 Models"
-  - title: LLM-based Search Engine (howcan.ai)
+  - title: howcan.ai, a conversational AI service grounded in web search
+    period: Jun 2023 — Jul 2023
+    context: Boostcamp AI Tech final team project
     url: https://github.com/boostcampaitech5/level3_recsys_finalproject-recsys-11
-    duration: Jun 2023 - Jul 2023
-    about: Final project at Boostcamp AI Tech
-    description: Developed an interactive search engine that generates real-time summaries of web documents to deliver query-specific responses to users
-  - title: Movie Recommendation System
-    url: https://github.com/boostcampaitech5/level2_movierecommendation-recsys-11
-    duration: May 2023 - Jul 2023
-    about: Internal Competition at Boostcamp AI Tech
-    description: Participated in a competition to predict users' next movie selections based on the MovieLens dataset
-  - title: "HearSitter: Sound Recognition App for the Hearing Impaired"
+    blocks:
+      - type: work
+        items:
+          - Collected the top web search results for each user question with the Google Search API.
+          - Built main-content extraction for web pages, inspired by arc90 Readability.
+          - Defined 20 search-intent categories and fine-tuned a KLUE/RoBERTa intent classifier on about 58,000 examples with PyTorch Lightning.
+      - type: result
+        items:
+          - Built a conversational AI service that answers with up-to-date information grounded in live web search results.
+          - Used the intent classification to shape answers and related search suggestions around what the user meant.
+
+  - title: HearSitter, an ML sound recognition app for people with hearing impairments
+    period: Jan 2023 — Mar 2023
+    context: Google Solution Challenge 2023 team project
     url: https://github.com/gdsc-ys/hearsitter-flutter
-    duration: Jan 2023 - Mar 2023
-    about: Google Solution Challenge 2023 <b>Top 10 finalist</b>
-    description: Developed a mobile application for sound detection using Flutter framework
-  - title: Analysis of Korean Social Conflicts Using Text Mining Techniques
+    blocks:
+      - type: work
+        items:
+          - Built a real-time sound recognition app for people with hearing impairments in Flutter.
+          - Recognizes specific sounds such as a baby crying or gunshots and sends the user real-time alerts.
+      - type: result
+        items:
+          - Selected as a <a href="https://developers.googleblog.com/ko/meet-the-students-using-google-technologies-to-address-the-uns-sustainability-goals-around-the-globe/" target="_blank" rel="noopener noreferrer"><b>Google Solution Challenge 2023 Global Top 10 Finalist</b></a>.
+
+  - title: Movie Recommendation
+    period: May 2023 — Jun 2023
+    context: Boostcamp AI Tech internal competition
+    url: https://github.com/boostcampaitech5/level2_movierecommendation-recsys-11
+    blocks:
+      - type: work
+        items:
+          - Fine-tuned a recommendation model on the MovieLens dataset to predict the next movie a user will watch, modeling RecVAE in PyTorch.
+          - Tracked experiments and tuned hyperparameters with Weights & Biases.
+      - type: result
+        items:
+          - <b>Improved Recall@10 by about 70%</b> over the baseline (0.0884 → 0.1514).
+          - Placed 7th on the public and 5th on the private leaderboard.
+
+  - title: Semiconductor product defect detection
+    period: Jul 2024 — Aug 2024
+    context: LG Aimers 5th online hackathon
+    url: https://github.com/watchstep/YAIMERS
+    blocks:
+      - type: work
+        items:
+          - Binned continuous process data (resin dispensing time, amount, and so on) into categorical variables.
+          - Defective products were rare compared with normal ones, so compared sampling methods such as RandomOverSampler and Adaptive Synthetic Sampling (ADASYN).
+          - Reduced the normal class with One-Sided Selection (OSS) and augmented the defect class with ADASYN to ease the imbalance.
+          - Preprocessed 131 of 173 input variables as candidates, selected 10 final variables, and trained a LightGBM model.
+      - type: result
+        items:
+          - <b>Improved the submitted F1 score by about 58.3%</b> over the initial CatBoost model (0.098 → 0.156).
+
+  - title: Analyzing social conflict in Korea with text mining
+    period: May 2022 — Jul 2022
+    context: Team project for the Text Information Processing course
     url: https://github.com/LIS3813/LIS3813
-    duration: May 2022 - Jul 2022
-    about: "'Text Information Processing Theory' Course Team Project"
+    blocks:
+      - type: work
+        items:
+          - Collected posts from Everytime, a university student community, with Selenium.
+          - Tagged and preprocessed hate speech using the <a href="https://github.com/smilegate-ai/korean_unsmile_dataset" target="_blank" rel="noopener noreferrer">Smilegate Unsmile dataset</a>.
+          - Extracted recurring topics with LDA topic modeling and visualized key words with WordCloud.
+      - type: result
+        items:
+          - Identified conflict topics such as COVID-19, LGBTQ+ issues, gender conflict, and regional tension.
+          - Traced how these conflicts changed over time.
+
+activities:
+  - title: YAI (Yonsei Artificial Intelligence)
+    period: Jul 2022 — Aug 2024
+    org: Yonsei University College of Engineering AI society
+    url: https://y-ai.notion.site/
+    items:
+      - Reviewed AI papers regularly as a member of cohorts 10–13.
+      - Managed the society blog as part of the 11th-cohort external relations team.
+      - In an industry project with Linq, ran experiments on BM25 first-stage retrieval and LLaMA2-based second-stage reranking.
+      - Won 3rd place at YAICON 2, the society's internal contest, with a singing voice conversion (SVC) project that fine-tuned a <a href="https://github.com/YIEys/model" target="_blank" rel="noopener noreferrer">Diff-SVC model</a> to convert singing into a teammate's voice.
+
+  - title: Boostcamp AI Tech 5th
+    period: Mar 2023 — Aug 2023
+    org: NAVER Connect Foundation
+    items:
+      - Completed a hands-on AI engineering program covering AI fundamentals and PyTorch modeling.
+      - In the recommender systems (RecSys) track, preprocessed user–item interaction data and ran model training and improvement experiments.
+
+  - title: PoolC
+    period: Mar 2021 — Aug 2023
+    org: Yonsei University College of Engineering programming club
+    url: https://poolc.org/
+    items:
+      - Led a Flutter basics seminar in spring 2022, covering core concepts and hands-on app development.
+      - Planned and ran club events as head of planning in spring 2023.
+
+  - title: GDSC Yonsei
+    period: Sep 2022 — Mar 2023
+    org: Google Developer Student Clubs (GDSC)
+    items:
+      - Recruited new members as a founding member of the first cohort.
+      - Led the Flutter part and joined the ML study group.
+
+  - title: Smilegate Indie Game Development Scholarship Team, 2nd cohort
+    period: Mar 2023 — May 2023
+    org: Smilegate Future Lab
+    items:
+      - Ran the Unity ML-Agents team's study group as study lead.
+      - Learned game development with PyTorch and Unity ML-Agents, and the basics of reinforcement learning.

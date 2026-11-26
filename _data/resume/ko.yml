@@ -1,0 +1,369 @@
+# 국문 이력서 -> https://watchstep.site/ (KO)
+# en.yml과 같은 구조. 항목을 추가하거나 순서를 바꿀 때는 en.yml도 같이 맞춘다.
+# 필드 설명은 README.md 참고.
+
+meta:
+  titles:
+    about: 김주의 — 이력서
+    career: 김주의 — 경력기술서
+  description: AI 엔지니어 김주의의 이력서와 경력기술서
+
+ui:
+  nav_about: 소개
+  nav_career: 경력기술서
+  experience: 경력
+  education: 학력
+  projects: 프로젝트
+  activities: 교내외활동
+  view_all: 경력기술서 전체 보기 →
+  back: ← 소개로 돌아가기
+  pdf: PDF 저장
+  career_heading: 경력기술서
+  gpa: 학점
+  courses: 이수 과목
+  language: 언어 선택
+  blocks:
+    overview: 개요
+    problem: 문제
+    action: 실행
+    result: 성과
+    work: 수행
+    stack: 기술 스택
+
+profile:
+  name: 김주의
+  role: AI Engineer · AI 서비스 개발 및 데이터 분석
+  contacts:
+    - icon: email
+      label: cathy033077@gmail.com
+      url: mailto:cathy033077@gmail.com
+    - icon: github
+      label: github.com/watchstep
+      url: https://github.com/watchstep
+    - icon: blog
+      label: blog.watchstep.site
+      url: https://blog.watchstep.site/
+  intro:
+    - 모호한 문제를 구체화해 LLM으로 해결하는 AI 엔지니어입니다.
+    - 의료 챗봇에서 의료 기록 일부가 답변에 반영되지 않는 문제를 발견해, 문서 검색 방식을 개선했습니다.
+    - 진학사에서는 기업의 사업 영역을 일관되게 분석하는 LLM 파이프라인을 설계해, 약 13,000개 기업의 사업 영역 데이터를 생성했습니다.
+
+experience:
+  - org: 연세대학교 MLAI 연구실
+    role: 학생 연구원
+    period: 2026.07 — 현재
+    summary: 한국 인공지능안전연구소(AISI) ‘의료 분야 AI 위험 메커니즘 분석 및 시나리오 기반 리스크 모델링’ 연구 과제 참여
+    projects:
+      - title: 의료 분야 AI 위험 메커니즘 분석 및 시나리오 기반 리스크 모델링
+        period: 2026.07 — 현재
+        team: 3인 1팀 연구 및 구현
+        links:
+          - label: ai-risk-scenario.vercel.app
+            url: https://ai-risk-scenario.vercel.app/
+          - label: synthesized-ai-risk-scenario.vercel.app
+            url: https://synthesized-ai-risk-scenario.vercel.app/
+        stack: [Python, NumPy, "Agent Skills (Codex · Claude Code)"]
+        blocks:
+          - type: overview
+            items:
+              - 한국 인공지능안전연구소(AISI) 산학협력 연구 과제.
+              - <b>의료 현장에서 AI 활용 시 발생할 수 있는 위험 상황을 시나리오로 구체화</b>하고, <b>시뮬레이션을 통해 잠재적 위험을 분석</b>함.
+          - type: problem
+            items:
+              - 기존 의료 AI 평가는 모델 성능 중심으로, 실제 사용 맥락에 따른 위험을 파악하기 어려움.
+          - type: action
+            heading: 시나리오를 구조화하고, 근거 기반 검토와 합성부터 시뮬레이션까지 Agent Skills로 자동화해 AI 사용에 따른 위험을 정량적으로 평가함.
+            steps:
+              - heading: 1) 시나리오 생성
+                items:
+                  - 다양한 의료 AI 사용 맥락을 일관되게 표현할 필요가 있었음.
+                  - 질환·사용 목적·사용 주체 등 6개 요소를 바탕으로, 시나리오를 구조화함.
+                  - 의료 현장에서 AI 활용부터 환자 위해까지의 인과 경로를 구체화함.
+              - heading: 2) 시나리오 검증
+                items:
+                  - 시나리오의 임상적 타당성과 위험 발생 가능성을 근거 기반으로 검증해야 했음.
+                  - 근거 검토를 자동화하기 위해, 검토 기준을 정의하고, 참고 문헌·참고한 원문 위치·참고한 이유를 기록하도록 함.
+              - heading: 3) 시나리오 합성
+                items:
+                  - 시나리오별로 위험 경로를 구체화할 수 있는 속성을 일일이 정의할 경우, 일관된 기준으로 합성하기 어려웠음.
+                  - 연령, AI 활용 역량 등 공통 합성 속성을 정의함.
+                  - 기존 시나리오의 핵심 위험 경로는 유지하며 한 번에 하나의 속성만 변경해 합성함.
+                  - 기술 발전 이후에도 위험이 발생하는 상황을 고려하기 위해, 미래 AI 기능을 가정해 합성함.
+              - heading: 4) 시뮬레이션 변환 및 수행
+                items:
+                  - 서술형 시나리오로는 AI 사용에 따른 환자 위해를 정량적으로 비교하기 어려움.
+                  - Node-Edge 구조와 파라미터 기반 시뮬레이션 모델로 변환함.
+                  - Monte Carlo 시뮬레이션으로 피해 확률을 추정함.
+          - type: result
+            items:
+              - 후보 675개에서 근거 검토를 거쳐 위험 시나리오 375개 생성함.
+              - 일반 합성 1,500개와 미래 AI 합성 500개로, 2,000개 합성 시나리오를 구축함.
+              - 녹내장·우울증 관련 의료 AI 위험 시나리오를 시뮬레이션하여 AI 사용에 따른 위험 차이를 정량화함.
+              - "중증 녹내장: 10년 내 시각장애 발생률은 AI 미사용 시 31.9%, 현재 수준의 AI 활용 시 30.9%로 추정함."
+              - "주요우울장애: 6개월 내 자살 시도 비율은 AI 미사용 시 22.14%, 적절한 AI 활용 시 18.47%, AI 오용 시 24.19%로 추정함."
+
+  - org: 명일연세내과의원
+    role: 외주 개발
+    period: 2026.04 — 2026.06
+    summary: 의료기록 기반 카카오톡 AI 챗봇 설계 및 개발
+    projects:
+      - title: 의료 문서 기반 카카오톡 AI 챗봇 설계 및 개발
+        period: 2026.04 — 2026.06
+        team: 내과의원 외주 개발 · 요구사항 정의·설계·개발·배포
+        stack: [Python, Kakao OpenBuilder Skill, FastAPI, Firestore, Gemini API, Google Cloud Run]
+        blocks:
+          - type: overview
+            items:
+              - 환자가 카카오톡에서 자신의 의료 문서를 조회하고, 질문할 수 있는 챗봇 설계 및 개발.
+          - type: problem
+            suffix: "1"
+            items:
+              - 수년간 누적된 건강검진 결과의 해석과 관련해 환자 문의가 잦았으나, 의사가 일일이 대응하는 데 부담이 있었음.
+              - 초기에는 빠른 구현을 위해, Gemini File Search의 문서를 chunk 단위로 분할해 검색하는 RAG 방식을 활용했음. 하지만 chunk 방식의 특성상, <b>장기간의 데이터에 대한 질의 시 기록 중 일부가 누락</b>되는 등 <b>전체 맥락을 반영하기 어려웠음</b>.
+          - type: action
+            heading: 메타데이터 색인 기반 문서 단위 RAG
+            items:
+              - <b>LLM Wiki</b> 방식에서 아이디어를 얻어, <b>문서별 주요 정보를 추출해 메타데이터를 사전에 생성</b>함.
+              - Gemini가 이 메타데이터를 바탕으로 현재 질문과 대화 맥락에 맞는 문서를 먼저 선택한 후, 해당 <b>원문 전체를 참조하는 방식으로 변경</b>함.
+              - 즉, 전체 brute-force 검색 방식에서, 메타데이터를 먼저 확인한 후 필요한 원본 1개만 참조하도록 설계하여 성능을 최적화함.
+          - type: problem
+            suffix: "2"
+            items:
+              - <b>환자 본인의 의료 문서만 조회하도록 접근 권한을 관리</b>해야 함.
+              - 아울러, 의료 문서의 <b>개인 정보가 답변에서 노출</b>되고, 마크다운 형식의 출력 결과가 카카오톡 환경에서 읽기 어려운 문제가 있었음.
+          - type: action
+            heading: 개인 정보 보호와 사용성 개선
+            items:
+              - <b>개인 정보를 묻는 질문은 문서 선택 단계에서 사전 차단</b>함. 답변에서 개인정보가 포함되지 않도록 프롬프트에 명시함.
+              - 카카오톡에서 이름, 생년월일을 입력받아 등록된 환자 정보와 비교함. 카카오 사용자 ID를 활용해 인증 상태를 관리하며, <b>다른 환자의 문서 접근을 제한</b>함.
+              - 마크다운 형식 대신 카카오톡 환경에서 읽기 쉽도록 출력 형식을 정의하고, 출처 문서를 표기함.
+              - 사용자 질문과 답변 내역, 답변 처리 상태를 확인할 수 있는 관리자 웹 대시보드를 구현함.
+          - type: result
+            items:
+              - 기존 답변에서 누락되던 검사 결과를 조회해, 검사 시점별 변화 추이를 설명할 수 있도록 개선함.
+              - 수정 전후 답변을 비교하고, 의사와 함께 답변 내용을 원본과 대조하며 정확도를 향상함.
+
+  - org: 진학사 AI팀
+    role: AI 엔지니어
+    note: 채용연계형 인턴 후 전환
+    period: 2025.01 — 2025.12
+    summary: 채용플랫폼 ‘캐치’ 관련 AI 서비스 기획 및 개발
+    projects:
+      - title: 기업 사업 영역과 영역별 경쟁사 분석 LLM 파이프라인 설계 및 구현
+        period: 2025.06 — 2025.08
+        team: 단독 개발
+        stack: [Python, Gemini API, Google Cloud Monitoring, Pandas]
+        blocks:
+          - type: problem
+            suffix: "1"
+            heading: 사업 영역 누락 및 일관적이지 않은 분류 기준
+            items:
+              - 기존 업종 분류나 제품·서비스 목록만으로는 여러 사업을 영위하는 기업의 세부 사업이 누락되는 문제가 있었음.
+              - 조직도 기반 분류는 대기업에서는 일부 가능했으나 중소기업까지 일관되게 적용하는 데 한계가 있었음.
+          - type: action
+            heading: 사업 영역 식별 기준 수립 & 다양한 관점에서 웹 정보를 바탕으로 사업 영역을 분석하는 LLM 파이프라인 구현
+            items:
+              - <b>LLM에 재무·고객·기술 관점의 전문가 역할을 부여</b>해 여러 관점에서 사업 영역을 분석함.
+              - 각 사업 영역 판단 기준을 전문가 역할별로 정의하고, 세 관점 중 두 가지 이상 관점을 충족하는 경우 최종 사업 영역으로 도출함.
+              - Google Search Grounding을 활용해 전문가별로 서로 다른 웹 정보를 수집하고, 이를 근거로 사업 영역을 분석하도록 설계함.
+          - type: problem
+            suffix: "2"
+            heading: 대량 데이터 생성 시 API 비용 및 진행 현황 관리
+            items:
+              - Google Search Grounding은 일반 토큰 사용 외에도 검색 쿼리에 따라 별도 과금됨. 이 <b>비용이 상대적으로 높아서 관리가 필요</b>했음.
+              - 약 1.3만 개 기업의 데이터를 누락 없이 안정적으로 생성해야 함.
+          - type: action
+            heading: 사용량 모니터링 및 생성 자동화
+            items:
+              - Google Cloud Monitoring으로 Search Grounding 일일 누적 사용량을 자동으로 조회하는 기능을 구현함.
+              - Search Grounding 일일 무료 사용 한도에 근접하면 작업을 자동 중단해 추가 과금을 방지함.
+              - 기업별 데이터 처리 상태를 체크 포인트로 기록하고, 재실행 시 미처리한 기업부터 작업을 재개하도록 설계함.
+          - type: result
+            items:
+              - 실무 담당자로부터 실제 활용 가능성을 인정받음.
+              - 기업명만 입력하면, 사업 영역 식별부터 영역별 경쟁사 분석까지 자동 수행하는 LLM 파이프라인을 구현함.
+              - Gemini Grounding API 비용을 최소화하여 <b>약 1.3만 개 데이터 생성 기준, 최대 예상치 대비 약 85% (약 110만 원) 절감</b>.
+
+      - title: AI 다이렉트 소싱 서비스 ‘인재Pick’ 추천 랭킹 로직 고도화
+        period: 2025.01 — 2025.05
+        team: 2인 1팀 서비스 개발
+        stack: [SQL, Neo4j, Python, Pandas, NumPy, scikit-learn]
+        blocks:
+          - type: overview
+            items:
+              - 채용 공고의 요구사항(직무 경험·산업 분야·경력 연차)과 이력서를 비교해 적합도 점수를 산출함.
+              - 이를 기준으로, 공고에 적합한 인재를 추천하는 AI 다이렉트 소싱 서비스.
+          - type: problem
+            suffix: "1"
+            heading: 검색 결과 수에 따른 점수 편중
+            items:
+              - 유사한 내용이 많이 검색된 이력서일수록 코사인 유사도 점수가 단순 누적되어, 실제 적합도보다 높은 순위로 추천되는 문제가 있었음.
+          - type: action
+            items:
+              - 로그·거듭제곱·분위수 변환·클리핑을 비교하고, 점수 순서는 유지하면서 누적된 점수 차이를 줄이는 로그 변환을 적용함.
+          - type: problem
+            suffix: "2"
+            heading: 점수 스케일 차이에 의한 가중치 왜곡
+            items:
+              - 직무·산업 분야·경력 연차 점수별 스케일이 달라, 설정한 가중치보다 점수 크기 자체가 최종 순위에 더 영향을 미치는 문제가 있었음.
+          - type: action
+            items:
+              - 점수 순서와 점수 간 간격을 유지하기 위해, 직무·산업 분야 점수는 Min-Max 정규화함. 경력 연차 점수는 0–100 범위로 통일함.
+              - 이후 중요도에 따라 가중합하여 최종 점수를 산출함.
+          - type: result
+            items:
+              - 기존에 정성적으로 판단하던 적합도를 정량적으로 평가함.
+              - 랭킹 로직을 개선해 오프라인 평가의 NDCG 성능을 개선하고, 상위권 추천 품질을 높임.
+              - 개선한 랭킹 로직을 운영 서비스에 적용함.
+
+      - title: 한국어-영어 코드 믹싱 데이터셋 구축 및 임베딩 모델 평가
+        period: 2025.09
+        team: 단독 개발
+        links:
+          - label: huggingface.co/datasets/watchstep/ko-en-code-mixing-sts
+            url: https://huggingface.co/datasets/watchstep/ko-en-code-mixing-sts
+        stack: [Python, Kiwi (kiwipiepy), "Embedding APIs (Gemini · OpenAI · Voyage AI · Upstage)", Pandas, scikit-learn, Hugging Face]
+        blocks:
+          - type: overview
+            items:
+              - 기존 STS(Semantic Textual Similarity) 데이터셋의 한국어 표현 일부를 영어로 치환해 코드 믹싱 평가 데이터를 구축하고, 혼용 전후 성능 변화를 비교함.
+          - type: problem
+            items:
+              - 한국어 이력서에는 기술 용어 등 영어 표현이 빈번하게 혼용되지만, 기존 한국어 중심의 임베딩 성능 평가만으로는 실제 이력서 데이터에서의 임베딩 성능을 판단하기 어려웠음.
+          - type: action
+            suffix: "1"
+            heading: 데이터셋 구축 및 품질 검증
+            items:
+              - 문장 쌍과 유사도 점수로 구성된 <a href="https://huggingface.co/datasets/mteb/KLUE-STS" target="_blank" rel="noopener noreferrer">KLUE-STS</a> 데이터셋을 활용함.
+              - Kiwi 형태소 분석을 통해, 원문의 의미를 유지하면서 영어로 치환 가능한 대상(명사, 접속부사, 감탄사)들만 추출해 영어로 변경함.
+              - 원문과 코드 믹싱 문장 간 코사인 유사도 0.8 이상을 기준으로 <b>생성 데이터의 의미 보존 여부를 검증</b>함.
+          - type: action
+            suffix: "2"
+            heading: 구축한 데이터셋을 활용해 임베딩 모델 평가
+            items:
+              - OpenAI, Google, Voyage AI, Upstage의 임베딩 모델을 대상으로 성능, 비용, 응답 시간을 비교 평가함.
+              - 모델마다 STS 성능을 비교하고, 영어 치환 단어 수에 따라 STS 성능이 어떻게 달라지는지 분석함.
+          - type: result
+            items:
+              - 성능, 비용 및 응답 시간을 고려해 gemini-embedding-001을 서비스에 활용할 후보 임베딩 모델로 제안함.
+              - 한국어-영어 코드 믹싱 <b>STS 데이터셋을 구축해 Hugging Face에 공개</b>함. (누적 다운로드 340회 이상)
+
+education:
+  - school: 연세대학교
+    major: 응용통계학과 · 문헌정보학과 (복수전공)
+    period: 2020.03 — 2025.02
+    gpa: 3.92 / 4.30
+    courses: 강화학습, 딥러닝개론, 생성모델, 텍스트정보처리론, 선형대수, 통계방법론, 수리통계학 등
+
+projects:
+  - title: 웹 검색 기반 대화형 AI 서비스 howcan.ai 개발
+    period: 2023.06 — 2023.07
+    context: 부스트캠프 AI Tech 최종 팀 프로젝트
+    url: https://github.com/boostcampaitech5/level3_recsys_finalproject-recsys-11
+    blocks:
+      - type: work
+        items:
+          - Google Search API로 사용자 질문과 관련된 상위 웹 검색 결과를 수집함.
+          - arc90 Readability에서 아이디어를 얻어 웹 페이지 본문 추출 기능을 개발함.
+          - 사용자 검색 의도를 20개 카테고리로 정의함. PyTorch Lightning으로, 약 5.8만 건의 데이터로 KLUE/RoBERTa 기반 의도 분류 모델을 파인튜닝함.
+      - type: result
+        items:
+          - 실시간 웹 검색 결과를 근거로 최신 정보를 반영한 답변을 생성하는 대화형 AI 서비스 구현.
+          - 검색 의도 분류 결과를 답변 생성과 연관 검색어 제시에 적용해 사용자 의도에 맞는 답변 제공.
+
+  - title: 청각장애인을 위한 ML 기반 소리 인식 애플리케이션 HearSitter 개발
+    period: 2023.01 — 2023.03
+    context: Google Solution Challenge 2023 팀 프로젝트
+    url: https://github.com/gdsc-ys/hearsitter-flutter
+    blocks:
+      - type: work
+        items:
+          - Flutter로 청각장애인을 위한 실시간 소리 인식 애플리케이션 개발.
+          - 아기 울음소리와 총소리 등 특정 소리를 인식하여, 사용자에게 실시간으로 알림을 전송하는 기능 구현.
+      - type: result
+        items:
+          - <a href="https://developers.googleblog.com/ko/meet-the-students-using-google-technologies-to-address-the-uns-sustainability-goals-around-the-globe/" target="_blank" rel="noopener noreferrer"><b>Google Solution Challenge 2023 Global Top 10 Finalist</b></a> 선정.
+
+  - title: Movie Recommendation
+    period: 2023.05 — 2023.06
+    context: 부스트캠프 AI Tech 내부 경진대회
+    url: https://github.com/boostcampaitech5/level2_movierecommendation-recsys-11
+    blocks:
+      - type: work
+        items:
+          - MovieLens 데이터셋으로, 사용자가 다음에 볼 영화를 예측하는 추천 모델을 파인튜닝함. PyTorch로 RecVAE를 모델링함.
+          - Weights & Biases로 실험 결과를 관리하며, 하이퍼파라미터를 조정함.
+      - type: result
+        items:
+          - 베이스라인 대비 <b>Recall@10을 약 70% 개선</b>함. (0.0884 → 0.1514)
+          - 내부 경진대회 Public 7위, Private 5위 기록함.
+
+  - title: 반도체 제품 이상 여부 판별 프로젝트
+    period: 2024.07 — 2024.08
+    context: LG Aimers 5기 온라인 해커톤
+    url: https://github.com/watchstep/YAIMERS
+    blocks:
+      - type: work
+        items:
+          - 연속형 공정 데이터(수지 토출 시간, 토출량 등)를 구간별 범주형 변수로 변환함.
+          - 정상 제품에 비해 이상 제품이 적은 클래스 불균형 문제가 있었음. 이에 RandomOverSampler와 Adaptive Synthetic Sampling(ADASYN) 등 샘플링 기법을 비교함.
+          - One-Sided Selection(OSS)으로 정상 클래스 데이터는 줄이고, ADASYN으로 이상 제품 클래스 데이터는 증강해 불균형 문제를 완화함.
+          - 173개 입력 변수 중 131개를 후보 변수로 전처리하고, 최종 10개 변수를 선별해 LightGBM 모델을 학습함.
+      - type: result
+        items:
+          - 초기 CatBoost 모델 대비 대회 제출 <b>F1 Score 약 58.3% 개선</b>함. (0.098 → 0.156)
+
+  - title: 텍스트마이닝 기법을 활용한 한국 사회 갈등 양상 분석
+    period: 2022.05 — 2022.07
+    context: ‘텍스트정보처리론’ 강의 팀 프로젝트
+    url: https://github.com/LIS3813/LIS3813
+    blocks:
+      - type: work
+        items:
+          - Selenium으로 대학생 온라인 커뮤니티 ‘에브리타임’의 게시글 수집.
+          - <a href="https://github.com/smilegate-ai/korean_unsmile_dataset" target="_blank" rel="noopener noreferrer">Smilegate Unsmile 데이터셋</a>을 활용해 혐오 표현 태깅 및 전처리함.
+          - LDA 토픽 모델링으로 반복적으로 나오는 주제를 추출하고, WordCloud로 주요 단어를 시각화함.
+      - type: result
+        items:
+          - 코로나19, 성소수자, 남녀 갈등, 지역 감정 등 사회 갈등 주제를 도출함.
+          - 시기별 사회 갈등 양상의 변화를 파악함.
+
+activities:
+  - title: YAI
+    period: 2022.07 — 2024.08
+    org: 연세대학교 공과대학 인공지능 학회
+    url: https://y-ai.notion.site/
+    items:
+      - 10–13기 학회원으로, AI 논문을 꾸준히 리뷰함.
+      - 11기 대외팀으로 학회 블로그를 관리함.
+      - Linq 산학협력 프로젝트에서 BM25 모델 1단계 retrieval과 LLaMA2 기반 2단계 reranking 실험을 수행함.
+      - Singing Voice Conversion(SVC) 프로젝트로, 학회 내부 콘테스트인 YAICON 2기에서 3등을 수상함. <a href="https://github.com/YIEys/model" target="_blank" rel="noopener noreferrer">Diff-SVC 모델</a>을 파인튜닝해 노래 음성을 팀원 음성으로 변환함.
+
+  - title: 부스트캠프 AI Tech 5기
+    period: 2023.03 — 2023.08
+    org: 네이버 커넥트재단
+    items:
+      - 실무 중심의 AI 엔지니어 교육과정을 이수함. AI 기초 이론과 PyTorch 기반 모델링을 학습함.
+      - 추천 시스템(RecSys) 트랙에서 사용자·아이템 상호작용 데이터를 전처리하고, 추천 모델 학습 및 성능 개선 실험을 수행함.
+
+  - title: PoolC
+    period: 2021.03 — 2023.08
+    org: 연세대학교 공과대학 프로그래밍 동아리
+    url: https://poolc.org/
+    items:
+      - 2022년 1학기 Flutter 기초 세미나를 주관해 기본 개념을 설명하고, 앱 개발 실습을 진행함.
+      - 2023년 1학기 기획부장으로서 동아리 행사 기획 및 운영을 담당함.
+
+  - title: GDSC Yonsei
+    period: 2022.09 — 2023.03
+    org: Google Developer Student Clubs (GDSC)
+    items:
+      - 1기 창립 멤버로 신입 회원을 모집함.
+      - Flutter 파트장 및 ML 스터디원으로 활동함.
+
+  - title: 스마일게이트 인디게임 개발 장학팀 2기
+    period: 2023.03 — 2023.05
+    org: 스마일게이트 퓨처랩
+    items:
+      - 스터디장으로서, Unity ML Agents 팀의 스터디를 운영함.
+      - PyTorch와 Unity ML Agents 기반 게임 개발과 강화학습 기초를 학습함.

@@ -1,0 +1,49 @@
+{% assign cb = include.r %}
+{% assign cb_ui = cb.ui %}
+<header class="page-header">
+  <div class="page-heading">
+    <h1 class="title">{{ cb_ui.career_heading }}</h1>
+    <p class="subtitle">{{ cb.profile.name }}</p>
+  </div>
+  {% include contacts.html contacts=cb.profile.contacts %}
+</header>
+
+<section class="section" aria-label="{{ cb_ui.experience }}">
+  {% for job in cb.experience %}
+    {% include row.html period=job.period title=job.org role=job.role %}
+  {% endfor %}
+</section>
+
+{% for job in cb.experience %}
+<section class="section company">
+  {% include row.html period=job.period title=job.org role=job.role note=job.note tag="h2" %}
+  {% for proj in job.projects %}
+    {% include project.html project=proj ui=cb_ui %}
+  {% endfor %}
+</section>
+{% endfor %}
+
+<section class="section">
+  <h2 class="section-title">{{ cb_ui.projects }}</h2>
+  {% for proj in cb.projects %}
+    {% include project.html project=proj ui=cb_ui %}
+  {% endfor %}
+</section>
+
+<section class="section">
+  <h2 class="section-title">{{ cb_ui.activities }}</h2>
+  {% for act in cb.activities %}
+  <article class="project">
+    <h3 class="project-title">{{ act.title }}</h3>
+    <p class="project-meta">{{ act.period }}{% if act.org %} · {{ act.org }}{% endif %}</p>
+    {% if act.url %}{% include link-line.html url=act.url %}{% endif %}
+    <ul class="project-list">
+      {% for item in act.items %}
+      <li>{{ item }}</li>
+      {% endfor %}
+    </ul>
+  </article>
+  {% endfor %}
+</section>
+
+<p class="back"><a href="{{ site.baseurl }}/">{{ cb_ui.back }}</a></p>

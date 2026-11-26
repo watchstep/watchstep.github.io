@@ -1,0 +1,10 @@
+---
+layout: default
+---
+{% assign langs = "ko,en" | split: "," %}
+{% for lang in langs %}
+{% assign resume = site.data.resume[lang] %}
+<div class="l-{{ lang }}" lang="{{ lang }}">
+  {% include career-body.html r=resume %}
+</div>
+{% endfor %}

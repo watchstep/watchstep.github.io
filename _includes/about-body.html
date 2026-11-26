@@ -1,0 +1,48 @@
+{% assign ab = include.r %}
+{% assign ab_ui = ab.ui %}
+<header class="page-header">
+  <div class="page-heading">
+    <h1 class="title">{{ ab.profile.name }}</h1>
+    <p class="subtitle">{{ ab.profile.role }}</p>
+  </div>
+  {% include contacts.html contacts=ab.profile.contacts %}
+</header>
+
+<div class="intro">
+  {% for line in ab.profile.intro %}
+  <p>{{ line }}</p>
+  {% endfor %}
+</div>
+
+<section class="section">
+  <div class="section-head">
+    <h2 class="section-title">{{ ab_ui.experience }}</h2>
+    <a class="section-more" href="{{ site.baseurl }}/career/">{{ ab_ui.view_all }}</a>
+  </div>
+  {% for job in ab.experience %}
+    {% include row.html period=job.period title=job.org role=job.role note=job.note desc=job.summary %}
+  {% endfor %}
+</section>
+
+<section class="section">
+  <h2 class="section-title">{{ ab_ui.education }}</h2>
+  {% for edu in ab.education %}
+    {% capture gpa %}{% if edu.gpa %}{{ ab_ui.gpa }} {{ edu.gpa }}{% endif %}{% endcapture %}
+    {% capture courses %}{% if edu.courses %}{{ ab_ui.courses }}: {{ edu.courses }}{% endif %}{% endcapture %}
+    {% include row.html period=edu.period title=edu.school role=gpa desc=edu.major desc2=courses %}
+  {% endfor %}
+</section>
+
+<section class="section">
+  <h2 class="section-title">{{ ab_ui.projects }}</h2>
+  {% for proj in ab.projects %}
+    {% include row.html period=proj.period title=proj.title desc=proj.context %}
+  {% endfor %}
+</section>
+
+<section class="section">
+  <h2 class="section-title">{{ ab_ui.activities }}</h2>
+  {% for act in ab.activities %}
+    {% include row.html period=act.period title=act.title role=act.org desc=act.items.first %}
+  {% endfor %}
+</section>

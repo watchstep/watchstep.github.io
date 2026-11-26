@@ -1,0 +1,29 @@
+{%- comment -%}
+  One labeled block of a project: overview, problem, action, result, or work.
+  A block with a single item renders as a paragraph; more items render as a list.
+{%- endcomment -%}
+{%- assign bk = include.block -%}
+{%- assign bk_ui = include.ui -%}
+<div class="block block-{{ bk.type }}">
+  <p class="block-label">{{ bk_ui.blocks[bk.type] }}{% if bk.suffix %} {{ bk.suffix }}{% endif %}</p>
+  {%- if bk.heading %}
+  <p class="block-heading">{{ bk.heading }}</p>
+  {%- endif %}
+  {%- if bk.items.size == 1 %}
+  <p class="block-text">{{ bk.items[0] }}</p>
+  {%- elsif bk.items %}
+  <ul>
+    {%- for item in bk.items %}
+    <li>{{ item }}</li>
+    {%- endfor %}
+  </ul>
+  {%- endif %}
+  {%- for step in bk.steps %}
+  <p class="block-step">{{ step.heading }}</p>
+  <ul>
+    {%- for item in step.items %}
+    <li>{{ item }}</li>
+    {%- endfor %}
+  </ul>
+  {%- endfor %}
+</div>

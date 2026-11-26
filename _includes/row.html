@@ -1,0 +1,18 @@
+{%- comment -%}
+  One "period | title | role" row.
+  Params: period, title, role, note, desc, desc2, tag (element for the title line, default p).
+  The " | " separator is real text so the row still reads correctly when pasted into Google Docs.
+{%- endcomment -%}
+{%- assign row_tag = include.tag | default: "p" -%}
+<div class="row">
+  <p class="row-period">{{ include.period }}</p>
+  <div class="row-body">
+    <{{ row_tag }} class="row-title"><strong>{{ include.title }}</strong>{% if include.role and include.role != "" %} <span class="row-sep">|</span> <span class="row-role">{{ include.role }}</span>{% endif %}{% if include.note %} <span class="row-note">({{ include.note }})</span>{% endif %}</{{ row_tag }}>
+    {%- if include.desc and include.desc != "" %}
+    <p class="row-desc">{{ include.desc }}</p>
+    {%- endif %}
+    {%- if include.desc2 and include.desc2 != "" %}
+    <p class="row-desc">{{ include.desc2 }}</p>
+    {%- endif %}
+  </div>
+</div>
