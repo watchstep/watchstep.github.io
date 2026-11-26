@@ -6,3 +6,7 @@ _site/
 vendor/
 .DS_Store
 .claude/
+
+# Local agent instructions, kept out of the repository
+AGENTS.md
+CLAUDE.md

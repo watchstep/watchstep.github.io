@@ -6,6 +6,8 @@ asset_url: "assets"
 exclude:
   - README.md
   - CONTEXT.md
+  - AGENTS.md
+  - CLAUDE.md
   - Gemfile
   - Gemfile.lock
   - .sass-cache/
