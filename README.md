@@ -52,7 +52,7 @@ The build output is written to `_site/`.
 | `_layouts/home.html` | Renders both tabs once per language: `.view-resume` and `.view-career` inside `.l-ko` and `.l-en` |
 | `_includes/about-body.html`, `_includes/career-body.html` | Resume tab and Career Description tab content for one language |
 | `_includes/row.html`, `project.html`, `block.html`, `chips.html`, `contacts.html`, `link-line.html` | Shared pieces |
-| `_includes/head.html` | `<head>`. Sets the language and tab before the page paints. |
+| `_includes/head.html` | `<head>`. Sets the language and tab before the page paints, and loads Pretendard (Career Description body text) from jsDelivr. |
 | `assets/js/site.js` | KO / EN buttons, the tab links (`data-view-link`) including the browser back button, and the jump from a Resume row to its entry in Career Description |
 | `css/resume.css` | All styles, including print |
 | `_includes/svg.html` | Icons: `email`, `github`, `blog`, `linkedin`; any other name shows a link icon |

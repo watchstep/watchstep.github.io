@@ -65,7 +65,7 @@ experience:
             url: https://ai-risk-scenario.vercel.app/
           - label: synthesized-ai-risk-scenario.vercel.app
             url: https://synthesized-ai-risk-scenario.vercel.app/
-        stack: [Python, NumPy, "Agent Skills (Codex · Claude Code)"]
+        stack: [Python, NumPy, "Agent Skills(Codex·Claude Code)"]
         blocks:
           - type: overview
             items:
@@ -79,24 +79,22 @@ experience:
             steps:
               - heading: 1) Scenario generation
                 items:
-                  - Needed a consistent way to describe many different medical AI use contexts.
-                  - Structured scenarios around six factors, including disease, purpose of use, and user.
-                  - Spelled out the causal path from AI use in the clinic to patient harm.
+                  - Set out to describe many different medical AI use contexts consistently.
+                  - Spelled out the causal path from AI use to patient harm, based on six factors including disease, purpose of use, and user.
               - heading: 2) Scenario validation
                 items:
-                  - Each scenario's clinical validity and likelihood of risk had to be checked against evidence.
-                  - To automate the evidence review, defined review criteria and recorded the reference, the cited passage, and the reason for citing it.
+                  - Designed validation criteria for judging clinical validity and the likelihood of risk.
+                  - To cite evidence accurately, recorded the reference, where the evidence sits in the source, and the reason for citing it.
               - heading: 3) Scenario synthesis
                 items:
-                  - Defining risk-path attributes one scenario at a time made it hard to synthesize new scenarios on a consistent basis.
-                  - Defined shared synthesis attributes such as age and AI literacy.
-                  - Kept each scenario's core risk path and changed only one attribute at a time.
-                  - Synthesized scenarios that assume future AI capabilities, to cover risks that persist as the technology improves.
+                  - Each scenario described its risk with different conditions, which made consistent synthesis difficult.
+                  - Defined shared attributes such as age and AI literacy.
+                  - "Expanded scenarios by changing the condition of a selected attribute (e.g., 20s → 40s) while keeping the core risk path."
+                  - Assumed future AI capabilities to also review risks that could arise as the technology advances.
               - heading: 4) Simulation conversion and runs
                 items:
-                  - Narrative scenarios cannot quantitatively compare patient harm with and without AI.
-                  - Converted them into node-edge, parameter-based simulation models.
-                  - Estimated the probability of harm with Monte Carlo simulation.
+                  - Converted narrative scenarios into node-edge, parameter-based simulation models.
+                  - Estimated the probability of harm with Monte Carlo simulation using repeated sampling.
           - type: result
             items:
               - Generated 375 risk scenarios from 675 candidates after evidence review.
@@ -204,19 +202,23 @@ experience:
             suffix: "1"
             heading: Scores skewed by the number of search hits
             items:
-              - Resumes with many similar hits simply accumulated cosine similarity scores, and ranked above their real fit.
+              - Similarity scores were simply added up each time similar content was found.
+              - Resumes with more search hits ranked higher, regardless of their real fit.
           - type: action
             items:
-              - Compared log, power, and quantile transforms and clipping, and applied a log transform that keeps the order of scores while shrinking the accumulated gaps.
+              - Compared score adjustment methods (log, power, and quantile transforms, and clipping).
+              - Applied a log transform that keeps the order of scores while easing the effect of over-accumulated scores.
           - type: problem
             suffix: "2"
             heading: Weights distorted by different score scales
             items:
-              - Role, industry, and seniority scores used different scales, so the raw size of a score affected the final rank more than the configured weights.
+              - Role, industry, and seniority scores were on different scales.
+              - The absolute size of a score affected the final rank more than the configured weights.
           - type: action
             items:
-              - To keep both order and spacing, min-max normalized the role and industry scores, and mapped the seniority score to 0–100.
-              - Then combined them as a weighted sum by importance.
+              - Put the fit scores on the same scale before taking a weighted sum.
+              - Applied min-max normalization to the role and industry scores, mapping them to 0-100 while keeping their order.
+              - Mapped the seniority score to 0-100 as well, then took a weighted sum by importance to get the final score.
           - type: result
             items:
               - Fit, previously judged qualitatively, is now measured quantitatively.

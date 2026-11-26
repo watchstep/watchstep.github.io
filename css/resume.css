@@ -7,6 +7,7 @@
   --chip-text: #525252;
   --bg: #ffffff;
   --font-mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", "Courier New", monospace;
+  --font-body: "Pretendard Variable", Pretendard, -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", "Malgun Gothic", sans-serif;
   --period-col: 10.5rem;
 }
 
@@ -515,7 +516,7 @@ html[data-lang="en"] .lang-switch [data-set-lang="en"] {
 .timeline .block {
   position: relative;
   margin: 0;
-  padding: 0 0 0.9rem 1.6rem;
+  padding: 0 0 0.7rem 1.6rem;
 }
 
 .timeline .block::before {
@@ -590,6 +591,50 @@ html[data-lang="en"] .lang-switch [data-set-lang="en"] {
 .block li,
 .project-list li {
   margin-bottom: 0.2rem;
+}
+
+/* Career Description body text in Pretendard with a tighter rhythm.
+   Labels, dates, links, and chips stay monospace. */
+.timeline,
+.view-career .project-title,
+.view-career .project-list {
+  font-family: var(--font-body);
+  letter-spacing: -0.015em;
+}
+
+.timeline {
+  line-height: 1.55;
+}
+
+.timeline .block-label {
+  font-family: var(--font-mono);
+  letter-spacing: 0;
+}
+
+.timeline .block li,
+.view-career .project-list li {
+  margin-bottom: 0.05rem;
+}
+
+/* Label and heading on one line: "실행 1  메타데이터 색인 기반 문서 단위 RAG". */
+.block-head {
+  display: flex;
+  align-items: baseline;
+  gap: 0.6rem;
+  margin-bottom: 0.2rem;
+}
+
+.block-head .block-label,
+.block-head .block-heading {
+  margin-bottom: 0;
+}
+
+.block-head .block-label {
+  flex: none;
+}
+
+.block-head .block-heading {
+  min-width: 0;
 }
 
 .block a,
