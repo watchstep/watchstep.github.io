@@ -6,11 +6,11 @@
   <script>
     // Pick the language and tab before the page paints.
     // Language: ?lang= first, then the saved choice, then the browser language.
-    // Tab: #career opens Career details; anything else opens Resume.
+    // Tab: #career or #career-<entry> opens Career Description; anything else opens Resume.
     (function () {
       var root = document.documentElement;
       var lang = null;
-      var view = location.hash === '#career' ? 'career' : 'resume';
+      var view = /^#career(-|$)/.test(location.hash) ? 'career' : 'resume';
       try {
         lang = new URLSearchParams(location.search).get('lang');
         if (lang === 'ko' || lang === 'en') {

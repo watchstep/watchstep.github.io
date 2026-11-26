@@ -3,7 +3,7 @@
 <https://watchstep.site/> is one page with two tabs, switched from the top navigation:
 
 - Resume: <https://watchstep.site/>
-- Career details: <https://watchstep.site/#career>
+- Career Description: <https://watchstep.site/#career>
 
 The KO / EN toggle at the top right switches the language. The choice is saved in the browser, and `?lang=ko` or `?lang=en` in the URL selects a language directly. Old addresses redirect: `/kr/` to `/?lang=ko`, and `/career/` to `/#career`.
 
@@ -32,7 +32,7 @@ bundle install
 bundle exec jekyll serve
 ```
 
-Open <http://localhost:4000/> in a browser. <http://localhost:4000/#career> opens the Career details tab directly.
+Open <http://localhost:4000/> in a browser. <http://localhost:4000/#career> opens the Career Description tab directly.
 
 ### 4. Build
 
@@ -50,10 +50,10 @@ The build output is written to `_site/`.
 | `kr/index.html`, `career/index.html` | Redirects from old addresses |
 | `_layouts/default.html` | `<html>` shell, navigation, floating PDF button (`$ watch --your-step > resume.pdf`) |
 | `_layouts/home.html` | Renders both tabs once per language: `.view-resume` and `.view-career` inside `.l-ko` and `.l-en` |
-| `_includes/about-body.html`, `_includes/career-body.html` | Resume tab and Career details tab content for one language |
+| `_includes/about-body.html`, `_includes/career-body.html` | Resume tab and Career Description tab content for one language |
 | `_includes/row.html`, `project.html`, `block.html`, `chips.html`, `contacts.html`, `link-line.html` | Shared pieces |
 | `_includes/head.html` | `<head>`. Sets the language and tab before the page paints. |
-| `assets/js/site.js` | KO / EN buttons and the tab links (`data-view-link`), including the browser back button |
+| `assets/js/site.js` | KO / EN buttons, the tab links (`data-view-link`) including the browser back button, and the jump from a Resume row to its entry in Career Description |
 | `css/resume.css` | All styles, including print |
 | `_includes/svg.html` | Icons: `email`, `github`, `blog`, `linkedin`; any other name shows a link icon |
 
@@ -103,6 +103,8 @@ profile:
 ```yaml
 experience:
   - org: 진학사 AI팀
+    key: jinhaksa                  # same in ko.yml and en.yml; links the Resume row to /#career-jinhaksa
+    preview: "API 비용 약 85% 절감 · 기업 1.3만 개 데이터 생성"  # optional, see "Row links and previews"
     role: AI 엔지니어
     note: 채용연계형 인턴 후 전환     # optional, shown in parentheses after the role
     period: 2025.01 — 2025.12
@@ -148,6 +150,8 @@ Same as an experience project, with `context` instead of `team` and a single `ur
 ```yaml
 projects:
   - title: Movie Recommendation
+    key: movie
+    preview: "Recall@10 약 70% 개선 · Private 5위"
     period: 2023.05 — 2023.06
     context: 부스트캠프 AI Tech 내부 경진대회
     url: https://github.com/example/repo
@@ -163,12 +167,27 @@ projects:
 ```yaml
 activities:
   - title: YAI
+    key: yai
+    preview: "YAICON 2기 3등 · Linq 산학협력 리랭킹 실험"   # optional
     period: 2022.07 — 2024.08
     org: 연세대학교 공과대학 인공지능 학회
     url: https://example.com   # optional
     items:
       - The first item is also shown on the Resume tab.
 ```
+
+### Row links and previews
+
+Every experience, project, and activity row on the Resume tab opens its entry in Career Description. The whole row is the link, and the address becomes `/#career-<key>`, which can be shared. The entry you land on is briefly highlighted, and "← 이력서 / <entry>" at the top of Career Description goes back to the same row.
+
+`key` is required for this and must be the same in `ko.yml` and `en.yml`. Use lowercase letters, digits, and hyphens.
+
+`preview` is a one-line result that appears under the row when you point at it with a mouse. It is hidden on touch screens, in print, and when copying. Leave it out when an entry has no clear result. Writing guide:
+
+- Results only, not the process. Keep numbers exactly as in the career description.
+- Short noun phrases, up to three, separated by ` · `.
+- Don't repeat what the row already says.
+- Quote the value, since it may contain characters YAML treats specially.
 
 ## Saving as PDF
 
@@ -177,9 +196,9 @@ Each tab prints differently:
 | Tab | Printout |
 | --- | --- |
 | Resume | The resume only: profile, intro, experience list, education, projects, activities |
-| Career details | The application file: the resume (profile, intro, experience list, education) on the first page, then the career details starting on a new page |
+| Career Description | The application file: the resume (profile, intro, experience list, education) on the first page, then the career description starting on a new page |
 
-To submit an application, save the PDF from the Career details tab. The resume part at the front is hidden on screen and appears only in print.
+To submit an application, save the PDF from the Career Description tab. The resume part at the front is hidden on screen and appears only in print.
 
 Select the language, then click the `$ watch --your-step > resume.pdf` button at the bottom right (or use the browser's print command) and choose "Save as PDF". On narrow screens the button shortens to `$ > resume.pdf`. Screen readers announce it as "PDF 저장" or "Save PDF". Navigation and the button are left out of the printout.
 
@@ -191,7 +210,7 @@ The browser names the saved file after the page title, for example `김주의 �
 2. Select everything (Cmd+A or Ctrl+A) and copy it.
 3. Paste into a Google Doc.
 
-Copying only picks up what is on screen, so the print-only resume part of the Career details tab is not included. For the full application document, paste the Resume tab first and then the Career details tab.
+Copying only picks up what is on screen, so the print-only resume part of the Career Description tab is not included. For the full application document, paste the Resume tab first and then the Career Description tab.
 
 The markup uses headings, lists, bold text, and links, so these carry over. The two-column layout and the chip styling don't; each row pastes as "period" followed by "organization | role", and the tech stack pastes as "Tech stack: A, B, C". Navigation and the PDF button aren't selected.
 

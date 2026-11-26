@@ -1,10 +1,10 @@
 {%- comment -%}
-  A project in the career details page. Works for experience projects (team, links)
+  A project in the career description page. Works for experience projects (team, links)
   and side projects (context, url).
 {%- endcomment -%}
 {%- assign pj = include.project -%}
 {%- assign pj_ui = include.ui -%}
-<article class="project">
+<article class="project"{% if pj.key %} data-anchor="{{ pj.key }}" data-anchor-title="{{ pj.title | escape }}"{% endif %}>
   <h3 class="project-title">{{ pj.title }}</h3>
   <p class="project-meta">{{ pj.period }}{% if pj.team %} · {{ pj.team }}{% elsif pj.context %} · {{ pj.context }}{% endif %}</p>
   {%- if pj.links %}

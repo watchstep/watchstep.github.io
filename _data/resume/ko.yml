@@ -22,6 +22,7 @@ ui:
   gpa: 학점
   courses: 이수 과목
   language: 언어 선택
+  view_detail: 경력기술서에서 보기
   blocks:
     overview: 개요
     problem: 문제
@@ -50,6 +51,8 @@ profile:
 
 experience:
   - org: 연세대학교 MLAI 연구실
+    key: mlai
+    preview: "위험 시나리오 375개 · 합성 시나리오 2,000개 구축"
     role: 학생 연구원
     period: 2026.07 — 현재
     summary: 한국 인공지능안전연구소(AISI) ‘의료 분야 AI 위험 메커니즘 분석 및 시나리오 기반 리스크 모델링’ 연구 과제 참여
@@ -103,6 +106,8 @@ experience:
               - "주요우울장애: 6개월 내 자살 시도 비율은 AI 미사용 시 22.14%, 적절한 AI 활용 시 18.47%, AI 오용 시 24.19%로 추정함."
 
   - org: 명일연세내과의원
+    key: myeongil
+    preview: "누락되던 검사 결과까지 답변 · 환자별 문서 접근 제한"
     role: 외주 개발
     period: 2026.04 — 2026.06
     summary: 의료기록 기반 카카오톡 AI 챗봇 설계 및 개발
@@ -144,6 +149,8 @@ experience:
               - 수정 전후 답변을 비교하고, 의사와 함께 답변 내용을 원본과 대조하며 정확도를 향상함.
 
   - org: 진학사 AI팀
+    key: jinhaksa
+    preview: "API 비용 약 85% 절감 · 기업 1.3만 개 데이터 생성 · 추천 랭킹 운영 적용"
     role: AI 엔지니어
     note: 채용연계형 인턴 후 전환
     period: 2025.01 — 2025.12
@@ -257,6 +264,8 @@ education:
 
 projects:
   - title: 웹 검색 기반 대화형 AI 서비스 howcan.ai 개발
+    key: howcan
+    preview: "실시간 웹 검색을 근거로 최신 정보 답변"
     period: 2023.06 — 2023.07
     context: 부스트캠프 AI Tech 최종 팀 프로젝트
     url: https://github.com/boostcampaitech5/level3_recsys_finalproject-recsys-11
@@ -272,6 +281,8 @@ projects:
           - 검색 의도 분류 결과를 답변 생성과 연관 검색어 제시에 적용해 사용자 의도에 맞는 답변 제공.
 
   - title: 청각장애인을 위한 ML 기반 소리 인식 애플리케이션 HearSitter 개발
+    key: hearsitter
+    preview: "Google Solution Challenge 2023 Global Top 10"
     period: 2023.01 — 2023.03
     context: Google Solution Challenge 2023 팀 프로젝트
     url: https://github.com/gdsc-ys/hearsitter-flutter
@@ -285,6 +296,8 @@ projects:
           - <a href="https://developers.googleblog.com/ko/meet-the-students-using-google-technologies-to-address-the-uns-sustainability-goals-around-the-globe/" target="_blank" rel="noopener noreferrer"><b>Google Solution Challenge 2023 Global Top 10 Finalist</b></a> 선정.
 
   - title: Movie Recommendation
+    key: movie
+    preview: "Recall@10 약 70% 개선 · Private 5위"
     period: 2023.05 — 2023.06
     context: 부스트캠프 AI Tech 내부 경진대회
     url: https://github.com/boostcampaitech5/level2_movierecommendation-recsys-11
@@ -299,6 +312,8 @@ projects:
           - 내부 경진대회 Public 7위, Private 5위 기록함.
 
   - title: 반도체 제품 이상 여부 판별 프로젝트
+    key: semiconductor
+    preview: "F1 Score 약 58.3% 개선"
     period: 2024.07 — 2024.08
     context: LG Aimers 5기 온라인 해커톤
     url: https://github.com/watchstep/YAIMERS
@@ -314,6 +329,8 @@ projects:
           - 초기 CatBoost 모델 대비 대회 제출 <b>F1 Score 약 58.3% 개선</b>함. (0.098 → 0.156)
 
   - title: 텍스트마이닝 기법을 활용한 한국 사회 갈등 양상 분석
+    key: text-mining
+    preview: "사회 갈등 주제와 시기별 변화 도출"
     period: 2022.05 — 2022.07
     context: ‘텍스트정보처리론’ 강의 팀 프로젝트
     url: https://github.com/LIS3813/LIS3813
@@ -330,6 +347,8 @@ projects:
 
 activities:
   - title: YAI
+    key: yai
+    preview: "YAICON 2기 3등 · Linq 산학협력 리랭킹 실험"
     period: 2022.07 — 2024.08
     org: 연세대학교 공과대학 인공지능 학회
     url: https://y-ai.notion.site/
@@ -340,6 +359,8 @@ activities:
       - Singing Voice Conversion(SVC) 프로젝트로, 학회 내부 콘테스트인 YAICON 2기에서 3등을 수상함. <a href="https://github.com/YIEys/model" target="_blank" rel="noopener noreferrer">Diff-SVC 모델</a>을 파인튜닝해 노래 음성을 팀원 음성으로 변환함.
 
   - title: 부스트캠프 AI Tech 5기
+    key: boostcamp
+    preview: "최종 프로젝트 howcan.ai · 내부 경진대회 Private 5위"
     period: 2023.03 — 2023.08
     org: 네이버 커넥트재단
     items:
@@ -347,6 +368,8 @@ activities:
       - 추천 시스템(RecSys) 트랙에서 사용자·아이템 상호작용 데이터를 전처리하고, 추천 모델 학습 및 성능 개선 실험을 수행함.
 
   - title: PoolC
+    key: poolc
+    preview: "2023년 기획부장"
     period: 2021.03 — 2023.08
     org: 연세대학교 공과대학 프로그래밍 동아리
     url: https://poolc.org/
@@ -355,6 +378,8 @@ activities:
       - 2023년 1학기 기획부장으로서 동아리 행사 기획 및 운영을 담당함.
 
   - title: GDSC Yonsei
+    key: gdsc
+    preview: "Flutter 파트장 · Solution Challenge Global Top 10"
     period: 2022.09 — 2023.03
     org: Google Developer Student Clubs (GDSC)
     items:
@@ -362,6 +387,7 @@ activities:
       - Flutter 파트장 및 ML 스터디원으로 활동함.
 
   - title: 스마일게이트 인디게임 개발 장학팀 2기
+    key: smilegate
     period: 2023.03 — 2023.05
     org: 스마일게이트 퓨처랩
     items:

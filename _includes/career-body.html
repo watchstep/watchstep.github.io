@@ -2,11 +2,20 @@
 {% assign cb_ui = cb.ui %}
 {%- comment -%}
   Printed only: the Resume tab up to Education goes in front, so saving
-  this tab as PDF gives the full "resume + career details" file for applications.
+  this tab as PDF gives the full "resume + career description" file for applications.
 {%- endcomment -%}
 <div class="print-only">
   {% include about-body.html r=cb compact=true %}
 </div>
+
+{%- comment -%}
+  Shown by site.js when you arrive from a Resume row: "← 이력서 / <entry>" returns to that row.
+{%- endcomment -%}
+<p class="crumb-bar" hidden>
+  <a class="crumb" href="{{ site.baseurl }}/" data-view-link="resume" data-return>← {{ cb_ui.nav_about }}</a>
+  <span class="crumb-sep" aria-hidden="true">/</span>
+  <span class="crumb-current"></span>
+</p>
 
 <header class="page-header career-header">
   <div class="page-heading">
@@ -23,7 +32,7 @@
 </section>
 
 {% for job in cb.experience %}
-<section class="section company">
+<section class="section company" data-anchor="{{ job.key }}" data-anchor-title="{{ job.org | escape }}">
   {% include row.html period=job.period title=job.org role=job.role note=job.note tag="h2" %}
   {% for proj in job.projects %}
     {% include project.html project=proj ui=cb_ui %}
@@ -41,7 +50,7 @@
 <section class="section">
   <h2 class="section-title">{{ cb_ui.activities }}</h2>
   {% for act in cb.activities %}
-  <article class="project">
+  <article class="project" data-anchor="{{ act.key }}" data-anchor-title="{{ act.title | escape }}">
     <h3 class="project-title">{{ act.title }}</h3>
     <p class="project-meta">{{ act.period }}{% if act.org %} · {{ act.org }}{% endif %}</p>
     {% if act.url %}{% include link-line.html url=act.url %}{% endif %}

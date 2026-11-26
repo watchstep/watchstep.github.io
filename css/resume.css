@@ -26,6 +26,10 @@ html[data-view="resume"] .view-career {
   display: none !important;
 }
 
+[hidden] {
+  display: none !important;
+}
+
 *,
 *::before,
 *::after {
@@ -270,6 +274,170 @@ html[data-lang="en"] .lang-switch [data-set-lang="en"] {
   padding-top: 0;
 }
 
+/* Resume rows that open their entry in Career Description.
+   The title link is stretched over the whole row, so the row is one click target. */
+.row.is-link {
+  position: relative;
+  grid-template-columns: var(--period-col) minmax(0, 1fr) auto;
+  margin: 0 -0.6rem;
+  padding: 0.45rem 0.6rem;
+  border-radius: 6px;
+  transition: background-color 0.15s, opacity 0.2s;
+}
+
+.row-link::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: 6px;
+}
+
+.row-link:focus {
+  outline: none;
+}
+
+.row-link:focus-visible::after {
+  outline: 2px solid var(--accent);
+  outline-offset: -2px;
+}
+
+.row-title strong {
+  transition: color 0.15s;
+}
+
+/* Links inside the description stay clickable above the stretched row link. */
+.row.is-link .row-desc a {
+  position: relative;
+  z-index: 1;
+}
+
+.row-arrow {
+  align-self: start;
+  padding-top: 0.2rem;
+  color: #a8a8a8;
+  transition: transform 0.15s, color 0.15s;
+}
+
+.row-arrow svg {
+  display: block;
+  width: 15px;
+  height: 15px;
+}
+
+/* One-line result, shown only on hover with a mouse (hidden on touch, in print, and when copying). */
+.row-preview {
+  display: none;
+  margin-top: 0.3rem;
+  color: var(--chip-text);
+  font-size: 0.8125rem;
+}
+
+.row-preview-label {
+  margin-right: 0.4rem;
+  color: var(--accent);
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .row.is-link:hover,
+  .row.is-link:focus-within {
+    background: #f2f6ff;
+  }
+
+  .row.is-link:hover .row-title strong,
+  .row.is-link:focus-within .row-title strong {
+    color: var(--accent);
+  }
+
+  .row.is-link:hover .row-arrow,
+  .row.is-link:focus-within .row-arrow {
+    color: var(--accent);
+    transform: translate(2px, -2px);
+  }
+
+  .row.is-link:hover .row-preview,
+  .row.is-link:focus-within .row-preview {
+    display: block;
+    animation: preview-in 0.18s ease-out;
+  }
+
+  /* Spotlight: the hovered row stays sharp, the rest of the list fades back. */
+  .link-list:hover .row.is-link {
+    opacity: 0.45;
+  }
+
+  .link-list:hover .row.is-link:hover {
+    opacity: 1;
+  }
+}
+
+@media (hover: none) {
+  .row-arrow {
+    color: var(--accent);
+  }
+}
+
+@keyframes preview-in {
+  from {
+    opacity: 0;
+    transform: translateY(-2px);
+  }
+}
+
+/* Career Description: "← Resume / <entry>" shown after jumping from a Resume row. */
+.crumb-bar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.4rem;
+  margin-bottom: 1.5rem;
+  color: var(--muted);
+  font-size: 0.8125rem;
+  -webkit-user-select: none;
+  user-select: none;
+}
+
+.crumb {
+  padding: 0.2rem 0.7rem;
+  border: 1px solid var(--line);
+  border-radius: 999px;
+}
+
+.crumb:hover {
+  border-color: var(--accent);
+}
+
+.crumb-current {
+  color: var(--text);
+}
+
+/* The entry you jumped to: a blue bar and a tint that fade out. */
+.is-target {
+  position: relative;
+  isolation: isolate;
+}
+
+.is-target::before {
+  content: "";
+  position: absolute;
+  inset: -0.5rem -0.75rem;
+  z-index: -1;
+  border-left: 3px solid var(--accent);
+  background: #e5eeff;
+  pointer-events: none;
+  animation: target-flash 2.4s ease-out forwards;
+}
+
+@keyframes target-flash {
+  0%,
+  35% {
+    opacity: 1;
+  }
+
+  100% {
+    opacity: 0;
+  }
+}
+
 /* Projects and labeled blocks */
 .project {
   margin-top: 1.75rem;
@@ -374,7 +542,7 @@ html[data-lang="en"] .lang-switch [data-set-lang="en"] {
   color: var(--muted);
 }
 
-/* Shown only when printing (the resume in front of the career details). */
+/* Shown only when printing (the resume in front of the career description). */
 .print-only {
   display: none;
 }
@@ -456,6 +624,14 @@ html[data-lang="en"] .lang-switch [data-set-lang="en"] {
     grid-template-columns: minmax(0, 1fr);
   }
 
+  .row.is-link {
+    grid-template-columns: minmax(0, 1fr) auto;
+  }
+
+  .row.is-link .row-period {
+    grid-column: 1 / -1;
+  }
+
   .row-period {
     font-size: 0.8125rem;
   }
@@ -489,11 +665,25 @@ html[data-lang="en"] .lang-switch [data-set-lang="en"] {
   .topnav,
   .pdf-button,
   .section-more,
-  .back {
+  .back,
+  .crumb-bar,
+  .row-arrow,
+  .row-preview {
     display: none !important;
   }
 
-  /* Career details tab printout: resume first, then career details from a new page.
+  .row.is-link {
+    grid-template-columns: var(--period-col) minmax(0, 1fr);
+    margin: 0;
+    padding: 0.45rem 0;
+    opacity: 1 !important;
+  }
+
+  .is-target::before {
+    display: none;
+  }
+
+  /* Career Description tab printout: resume first, then career description from a new page.
      The contacts and experience list already appear in the resume part. */
   .print-only {
     display: block;
@@ -502,6 +692,30 @@ html[data-lang="en"] .lang-switch [data-set-lang="en"] {
   /* Without JS both tabs print; the Resume tab already supplies the resume part. */
   html:not([data-view]) .print-only {
     display: none;
+  }
+
+  /* Slightly smaller and tighter so the resume part fits on the first page
+     (English wraps more than Korean). */
+  .print-only {
+    zoom: 0.92;
+  }
+
+  .print-only .intro {
+    margin-top: 1rem;
+  }
+
+  .print-only .section {
+    margin-top: 0.9rem;
+    padding-top: 0.75rem;
+  }
+
+  .print-only .section-title,
+  .print-only .section-head {
+    margin-bottom: 0.3rem;
+  }
+
+  .print-only .row {
+    padding: 0.2rem 0;
   }
 
   .career-header {

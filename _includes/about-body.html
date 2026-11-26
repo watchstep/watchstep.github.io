@@ -1,6 +1,7 @@
 {%- comment -%}
-  The Resume tab. With compact=true it stops after Education; the Career details tab
-  uses that as the printed first page (resume) of the submission PDF.
+  The Resume tab. With compact=true, activities drop their description line so the
+  whole resume fits on one printed page; the Career Description tab prints it that way
+  as the first page of the submission PDF.
 {%- endcomment -%}
 {% assign ab = include.r %}
 {% assign ab_ui = ab.ui %}
@@ -23,9 +24,11 @@
     <h2 class="section-title">{{ ab_ui.experience }}</h2>
     <a class="section-more" href="#career" data-view-link="career">{{ ab_ui.view_all }}</a>
   </div>
+  <div class="link-list">
   {% for job in ab.experience %}
-    {% include row.html period=job.period title=job.org role=job.role note=job.note desc=job.summary %}
+    {% include row.html period=job.period title=job.org role=job.role note=job.note desc=job.summary key=job.key preview=job.preview link_hint=ab_ui.view_detail preview_label=ab_ui.blocks.result %}
   {% endfor %}
+  </div>
 </section>
 
 <section class="section">
@@ -37,18 +40,21 @@
   {% endfor %}
 </section>
 
-{% unless include.compact %}
 <section class="section">
   <h2 class="section-title">{{ ab_ui.projects }}</h2>
+  <div class="link-list">
   {% for proj in ab.projects %}
-    {% include row.html period=proj.period title=proj.title desc=proj.context %}
+    {% include row.html period=proj.period title=proj.title desc=proj.context key=proj.key preview=proj.preview link_hint=ab_ui.view_detail preview_label=ab_ui.blocks.result %}
   {% endfor %}
+  </div>
 </section>
 
 <section class="section">
   <h2 class="section-title">{{ ab_ui.activities }}</h2>
+  <div class="link-list">
   {% for act in ab.activities %}
-    {% include row.html period=act.period title=act.title role=act.org desc=act.items.first %}
+    {% if include.compact %}{% assign act_desc = "" %}{% else %}{% assign act_desc = act.items.first %}{% endif %}
+    {% include row.html period=act.period title=act.title role=act.org desc=act_desc key=act.key preview=act.preview link_hint=ab_ui.view_detail preview_label=ab_ui.blocks.result %}
   {% endfor %}
+  </div>
 </section>
-{% endunless %}

@@ -7,11 +7,11 @@ The resume presents the candidate's background in Korean and English on one page
 **Resume** (`/`, 이력서):
 A one-page overview: profile, intro, and one row per experience, project, activity, and school.
 
-**Career details** (`/#career`, 경력기술서):
+**Career Description** (`/#career`, 경력기술서):
 The long form. Each experience lists its projects with labeled blocks, followed by projects and activities in full.
 
 **Application file** (이력서 및 경력기술서):
-What the Career details tab prints: the Resume tab up to Education on the first page, then the career details. This is the PDF to submit.
+What the Career Description tab prints: the Resume tab up to Education on the first page, then the career description. This is the PDF to submit.
 
 ## Sections
 
@@ -32,7 +32,7 @@ _Avoid_: Extracurricular Activities
 
 ## Blocks
 
-A project in Career details is told through labeled blocks, in this order where they apply.
+A project in Career Description is told through labeled blocks, in this order where they apply.
 
 **Overview** (개요): What the project is and who it is for.
 **Problem** (문제): The limitation that was found. Numbered when a project has more than one.

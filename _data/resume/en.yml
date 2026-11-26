@@ -5,23 +5,24 @@
 meta:
   titles:
     about: Juii Kim — Resume
-    career: Juii Kim — Career details
-  description: Resume and career details of Juii Kim, AI engineer
+    career: Juii Kim — Career Description
+  description: Resume and career description of Juii Kim, AI engineer
 
 ui:
   nav_about: Resume
-  nav_career: Career details
+  nav_career: Career Description
   experience: Experience
   education: Education
   projects: Projects
   activities: Activities
-  view_all: View all career details →
+  view_all: View full career description →
   back: ← Back to resume
   pdf: Save PDF
-  career_heading: Career details
+  career_heading: Career Description
   gpa: GPA
   courses: Coursework
   language: Language
+  view_detail: View in career description
   blocks:
     overview: Overview
     problem: Problem
@@ -50,6 +51,8 @@ profile:
 
 experience:
   - org: Yonsei University MLAI Lab
+    key: mlai
+    preview: "375 risk scenarios · 2,000 synthetic scenarios"
     role: Student Researcher
     period: Jul 2026 — Present
     summary: Research project for the Korea AI Safety Institute (AISI) on medical AI risk mechanisms and scenario-based risk modeling
@@ -103,6 +106,8 @@ experience:
               - "Major depressive disorder: estimated 6-month suicide attempt rate at 22.14% without AI, 18.47% with appropriate AI use, and 24.19% with AI misuse."
 
   - org: Myeongil Yonsei Internal Medicine Clinic
+    key: myeongil
+    preview: "Recovered missed test results · per-patient document access"
     role: Contract developer
     period: Apr 2026 — Jun 2026
     summary: Designed and built a KakaoTalk AI chatbot that answers questions about patients' medical records
@@ -144,6 +149,8 @@ experience:
               - Compared answers before and after the change, and checked them against the originals with the doctor to improve accuracy.
 
   - org: JINHAKSA AI Team
+    key: jinhaksa
+    preview: "~85% lower API cost · data for 13,000 companies · ranking in production"
     role: AI Engineer
     note: converted to full-time after a hiring-track internship
     period: Jan 2025 — Dec 2025
@@ -257,6 +264,8 @@ education:
 
 projects:
   - title: howcan.ai, a conversational AI service grounded in web search
+    key: howcan
+    preview: "Up-to-date answers grounded in live web search"
     period: Jun 2023 — Jul 2023
     context: Boostcamp AI Tech final team project
     url: https://github.com/boostcampaitech5/level3_recsys_finalproject-recsys-11
@@ -272,6 +281,8 @@ projects:
           - Used the intent classification to shape answers and related search suggestions around what the user meant.
 
   - title: HearSitter, an ML sound recognition app for people with hearing impairments
+    key: hearsitter
+    preview: "Google Solution Challenge 2023 Global Top 10"
     period: Jan 2023 — Mar 2023
     context: Google Solution Challenge 2023 team project
     url: https://github.com/gdsc-ys/hearsitter-flutter
@@ -285,6 +296,8 @@ projects:
           - Selected as a <a href="https://developers.googleblog.com/ko/meet-the-students-using-google-technologies-to-address-the-uns-sustainability-goals-around-the-globe/" target="_blank" rel="noopener noreferrer"><b>Google Solution Challenge 2023 Global Top 10 Finalist</b></a>.
 
   - title: Movie Recommendation
+    key: movie
+    preview: "Recall@10 up ~70% · 5th on the private leaderboard"
     period: May 2023 — Jun 2023
     context: Boostcamp AI Tech internal competition
     url: https://github.com/boostcampaitech5/level2_movierecommendation-recsys-11
@@ -299,6 +312,8 @@ projects:
           - Placed 7th on the public and 5th on the private leaderboard.
 
   - title: Semiconductor product defect detection
+    key: semiconductor
+    preview: "F1 score up ~58.3%"
     period: Jul 2024 — Aug 2024
     context: LG Aimers 5th online hackathon
     url: https://github.com/watchstep/YAIMERS
@@ -314,6 +329,8 @@ projects:
           - <b>Improved the submitted F1 score by about 58.3%</b> over the initial CatBoost model (0.098 → 0.156).
 
   - title: Analyzing social conflict in Korea with text mining
+    key: text-mining
+    preview: "Social conflict topics and how they shifted over time"
     period: May 2022 — Jul 2022
     context: Team project for the Text Information Processing course
     url: https://github.com/LIS3813/LIS3813
@@ -330,6 +347,8 @@ projects:
 
 activities:
   - title: YAI (Yonsei Artificial Intelligence)
+    key: yai
+    preview: "3rd at YAICON 2 · reranking experiments with Linq"
     period: Jul 2022 — Aug 2024
     org: Yonsei University College of Engineering AI society
     url: https://y-ai.notion.site/
@@ -340,6 +359,8 @@ activities:
       - Won 3rd place at YAICON 2, the society's internal contest, with a singing voice conversion (SVC) project that fine-tuned a <a href="https://github.com/YIEys/model" target="_blank" rel="noopener noreferrer">Diff-SVC model</a> to convert singing into a teammate's voice.
 
   - title: Boostcamp AI Tech 5th
+    key: boostcamp
+    preview: "Final project howcan.ai · 5th in the internal competition"
     period: Mar 2023 — Aug 2023
     org: NAVER Connect Foundation
     items:
@@ -347,6 +368,8 @@ activities:
       - In the recommender systems (RecSys) track, preprocessed user–item interaction data and ran model training and improvement experiments.
 
   - title: PoolC
+    key: poolc
+    preview: "Head of planning (2023)"
     period: Mar 2021 — Aug 2023
     org: Yonsei University College of Engineering programming club
     url: https://poolc.org/
@@ -355,6 +378,8 @@ activities:
       - Planned and ran club events as head of planning in spring 2023.
 
   - title: GDSC Yonsei
+    key: gdsc
+    preview: "Flutter part lead · Solution Challenge Global Top 10"
     period: Sep 2022 — Mar 2023
     org: Google Developer Student Clubs (GDSC)
     items:
@@ -362,6 +387,7 @@ activities:
       - Led the Flutter part and joined the ML study group.
 
   - title: Smilegate Indie Game Development Scholarship Team, 2nd cohort
+    key: smilegate
     period: Mar 2023 — May 2023
     org: Smilegate Future Lab
     items:

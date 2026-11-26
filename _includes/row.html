@@ -1,18 +1,32 @@
 {%- comment -%}
   One "period | title | role" row.
   Params: period, title, role, note, desc, desc2, tag (element for the title line, default p).
+  Link params (Resume tab): key opens the matching entry in Career Description (#career-<key>);
+  preview is a one-line result shown on hover; link_hint and preview_label come from ui.
   The " | " separator is real text so the row still reads correctly when pasted into Google Docs.
 {%- endcomment -%}
 {%- assign row_tag = include.tag | default: "p" -%}
-<div class="row">
+<div class="row{% if include.key %} is-link{% endif %}"{% if include.key %} data-row-key="{{ include.key }}"{% endif %}>
   <p class="row-period">{{ include.period }}</p>
   <div class="row-body">
-    <{{ row_tag }} class="row-title"><strong>{{ include.title }}</strong>{% if include.role and include.role != "" %} <span class="row-sep">|</span> <span class="row-role">{{ include.role }}</span>{% endif %}{% if include.note %} <span class="row-note">({{ include.note }})</span>{% endif %}</{{ row_tag }}>
+    <{{ row_tag }} class="row-title">
+      {%- if include.key -%}
+      <a class="row-link" href="#career-{{ include.key }}" data-view-link="career" data-anchor-key="{{ include.key }}" aria-label="{{ include.title | strip_html | escape }}, {{ include.link_hint }}"><strong>{{ include.title }}</strong></a>
+      {%- else -%}
+      <strong>{{ include.title }}</strong>
+      {%- endif -%}
+      {% if include.role and include.role != "" %} <span class="row-sep">|</span> <span class="row-role">{{ include.role }}</span>{% endif %}{% if include.note %} <span class="row-note">({{ include.note }})</span>{% endif %}</{{ row_tag }}>
     {%- if include.desc and include.desc != "" %}
     <p class="row-desc">{{ include.desc }}</p>
     {%- endif %}
     {%- if include.desc2 and include.desc2 != "" %}
     <p class="row-desc">{{ include.desc2 }}</p>
     {%- endif %}
+    {%- if include.preview %}
+    <p class="row-preview"><span class="row-preview-label">{{ include.preview_label }}</span> {{ include.preview }}</p>
+    {%- endif %}
   </div>
+  {%- if include.key %}
+  <span class="row-arrow" aria-hidden="true">{% include svg.html icon_name="arrow-up-right" %}</span>
+  {%- endif %}
 </div>
