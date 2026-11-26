@@ -2,10 +2,10 @@
 {% assign nav_en = site.data.resume.en.ui %}
 <nav class="topnav">
   <div class="topnav-links">
-    <a href="{{ site.baseurl }}/"{% if page.page_key == "about" %} aria-current="page"{% endif %}>
+    <a href="{{ site.baseurl }}/" data-view-link="resume">
       <span class="l-ko">{{ nav_ko.nav_about }}</span><span class="l-en">{{ nav_en.nav_about }}</span>
     </a>
-    <a href="{{ site.baseurl }}/career/"{% if page.page_key == "career" %} aria-current="page"{% endif %}>
+    <a href="#career" data-view-link="career">
       <span class="l-ko">{{ nav_ko.nav_career }}</span><span class="l-en">{{ nav_en.nav_career }}</span>
     </a>
   </div>

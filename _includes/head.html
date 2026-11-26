@@ -4,10 +4,13 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>{{ include.title }}</title>
   <script>
-    // Pick the language before the page paints: ?lang= first, then the saved choice, then the browser language.
+    // Pick the language and tab before the page paints.
+    // Language: ?lang= first, then the saved choice, then the browser language.
+    // Tab: #career opens Career details; anything else opens Resume.
     (function () {
       var root = document.documentElement;
       var lang = null;
+      var view = location.hash === '#career' ? 'career' : 'resume';
       try {
         lang = new URLSearchParams(location.search).get('lang');
         if (lang === 'ko' || lang === 'en') {
@@ -20,8 +23,9 @@
         lang = /^ko\b/i.test(navigator.language || '') ? 'ko' : 'en';
       }
       root.setAttribute('data-lang', lang);
+      root.setAttribute('data-view', view);
       root.lang = lang;
-      document.title = root.getAttribute('data-title-' + lang) || document.title;
+      document.title = root.getAttribute('data-title-' + lang + '-' + view) || document.title;
     })();
   </script>
   <meta name="description" content="{{ include.description | escape }}">

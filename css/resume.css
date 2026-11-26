@@ -20,6 +20,12 @@ html:not([data-lang="en"]) .l-en {
   display: none !important;
 }
 
+/* Only the selected tab is shown. Without JS (no data-view) both tabs show, one after the other. */
+html[data-view="career"] .view-resume,
+html[data-view="resume"] .view-career {
+  display: none !important;
+}
+
 *,
 *::before,
 *::after {
@@ -108,7 +114,9 @@ strong {
   border-bottom: 1px solid transparent;
 }
 
-.topnav-links a[aria-current="page"] {
+/* Keyed on html[data-view] (set before paint) so the active tab shows without waiting for JS. */
+html[data-view="resume"] .topnav-links [data-view-link="resume"],
+html[data-view="career"] .topnav-links [data-view-link="career"] {
   color: var(--text);
   border-bottom-color: var(--text);
 }
@@ -366,6 +374,11 @@ html[data-lang="en"] .lang-switch [data-set-lang="en"] {
   color: var(--muted);
 }
 
+/* Shown only when printing (the resume in front of the career details). */
+.print-only {
+  display: none;
+}
+
 /* Floating PDF button, drawn as a shell prompt: "$ watch --your-step > resume.pdf" */
 .pdf-button {
   position: fixed;
@@ -478,6 +491,27 @@ html[data-lang="en"] .lang-switch [data-set-lang="en"] {
   .section-more,
   .back {
     display: none !important;
+  }
+
+  /* Career details tab printout: resume first, then career details from a new page.
+     The contacts and experience list already appear in the resume part. */
+  .print-only {
+    display: block;
+  }
+
+  /* Without JS both tabs print; the Resume tab already supplies the resume part. */
+  html:not([data-view]) .print-only {
+    display: none;
+  }
+
+  .career-header {
+    break-before: page;
+    page-break-before: always;
+  }
+
+  .career-header .contacts,
+  .career-summary {
+    display: none;
   }
 
   .section {

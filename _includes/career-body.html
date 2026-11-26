@@ -1,6 +1,14 @@
 {% assign cb = include.r %}
 {% assign cb_ui = cb.ui %}
-<header class="page-header">
+{%- comment -%}
+  Printed only: the Resume tab up to Education goes in front, so saving
+  this tab as PDF gives the full "resume + career details" file for applications.
+{%- endcomment -%}
+<div class="print-only">
+  {% include about-body.html r=cb compact=true %}
+</div>
+
+<header class="page-header career-header">
   <div class="page-heading">
     <h1 class="title">{{ cb_ui.career_heading }}</h1>
     <p class="subtitle">{{ cb.profile.name }}</p>
@@ -8,7 +16,7 @@
   {% include contacts.html contacts=cb.profile.contacts %}
 </header>
 
-<section class="section" aria-label="{{ cb_ui.experience }}">
+<section class="section career-summary" aria-label="{{ cb_ui.experience }}">
   {% for job in cb.experience %}
     {% include row.html period=job.period title=job.org role=job.role %}
   {% endfor %}
@@ -46,4 +54,4 @@
   {% endfor %}
 </section>
 
-<p class="back"><a href="{{ site.baseurl }}/">{{ cb_ui.back }}</a></p>
+<p class="back"><a href="{{ site.baseurl }}/" data-view-link="resume">{{ cb_ui.back }}</a></p>

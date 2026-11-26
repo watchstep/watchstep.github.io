@@ -9,14 +9,14 @@ meta:
   description: AI 엔지니어 김주의의 이력서와 경력기술서
 
 ui:
-  nav_about: 소개
+  nav_about: 이력서
   nav_career: 경력기술서
   experience: 경력
   education: 학력
   projects: 프로젝트
   activities: 교내외활동
   view_all: 경력기술서 전체 보기 →
-  back: ← 소개로 돌아가기
+  back: ← 이력서로 돌아가기
   pdf: PDF 저장
   career_heading: 경력기술서
   gpa: 학점

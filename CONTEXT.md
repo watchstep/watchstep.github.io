@@ -1,14 +1,17 @@
 # Resume
 
-The resume presents the candidate's background in Korean and English on two pages that share the same data.
+The resume presents the candidate's background in Korean and English on one page with two tabs that share the same data.
 
-## Pages
+## Tabs
 
-**About** (`/`, 소개):
+**Resume** (`/`, 이력서):
 A one-page overview: profile, intro, and one row per experience, project, activity, and school.
 
-**Career details** (`/career/`, 경력기술서):
+**Career details** (`/#career`, 경력기술서):
 The long form. Each experience lists its projects with labeled blocks, followed by projects and activities in full.
+
+**Application file** (이력서 및 경력기술서):
+What the Career details tab prints: the Resume tab up to Education on the first page, then the career details. This is the PDF to submit.
 
 ## Sections
 

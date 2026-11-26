@@ -1,14 +1,13 @@
 ---
 layout: null
 ---
-{%- assign page_key = page.page_key | default: "about" -%}
 {%- assign ko = site.data.resume.ko -%}
 {%- assign en = site.data.resume.en -%}
-{%- assign title_ko = ko.meta.titles[page_key] -%}
-{%- assign title_en = en.meta.titles[page_key] -%}
 <!DOCTYPE html>
-<html lang="ko" data-lang="ko" data-title-ko="{{ title_ko | escape }}" data-title-en="{{ title_en | escape }}">
-  {% include head.html title=title_ko description=ko.meta.description %}
+<html lang="ko" data-lang="ko"
+  data-title-ko-resume="{{ ko.meta.titles.about | escape }}" data-title-ko-career="{{ ko.meta.titles.career | escape }}"
+  data-title-en-resume="{{ en.meta.titles.about | escape }}" data-title-en-career="{{ en.meta.titles.career | escape }}">
+  {% include head.html title=ko.meta.titles.about description=ko.meta.description %}
   <body>
     <main class="container">
       {% include nav.html %}
@@ -18,6 +17,6 @@ layout: null
       <span class="prompt" aria-hidden="true"><span class="prompt-sign">$</span> <span class="prompt-cmd">watch --your-step </span><span class="prompt-out">&gt; resume.pdf</span><span class="prompt-cursor"></span></span>
       <span class="vh l-ko">{{ ko.ui.pdf }}</span><span class="vh l-en">{{ en.ui.pdf }}</span>
     </button>
-    <script src="{{ site.baseurl }}/assets/js/lang.js" defer></script>
+    <script src="{{ site.baseurl }}/assets/js/site.js" defer></script>
   </body>
 </html>

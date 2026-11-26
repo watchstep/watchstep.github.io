@@ -1,9 +1,11 @@
 # Watchstep's Resume
 
-- About: <https://watchstep.site/>
-- Career details: <https://watchstep.site/career/>
+<https://watchstep.site/> is one page with two tabs, switched from the top navigation:
 
-Both pages switch between Korean and English with the KO / EN toggle at the top right. The choice is saved in the browser, and `?lang=ko` or `?lang=en` in the URL selects a language directly. The old Korean address `/kr/` redirects to `/?lang=ko`.
+- Resume: <https://watchstep.site/>
+- Career details: <https://watchstep.site/#career>
+
+The KO / EN toggle at the top right switches the language. The choice is saved in the browser, and `?lang=ko` or `?lang=en` in the URL selects a language directly. Old addresses redirect: `/kr/` to `/?lang=ko`, and `/career/` to `/#career`.
 
 ## Setup
 
@@ -30,10 +32,7 @@ bundle install
 bundle exec jekyll serve
 ```
 
-Open the pages in a browser:
-
-- About: <http://localhost:4000/>
-- Career details: <http://localhost:4000/career/>
+Open <http://localhost:4000/> in a browser. <http://localhost:4000/#career> opens the Career details tab directly.
 
 ### 4. Build
 
@@ -47,17 +46,18 @@ The build output is written to `_site/`.
 
 | Path | Role |
 | --- | --- |
-| `index.html`, `career/index.html` | Pages. Front matter only: `layout` and `page_key` (`about` or `career`). |
+| `index.html` | The page. Front matter only: `layout: home`. |
+| `kr/index.html`, `career/index.html` | Redirects from old addresses |
 | `_layouts/default.html` | `<html>` shell, navigation, floating PDF button (`$ watch --your-step > resume.pdf`) |
-| `_layouts/about.html`, `_layouts/career.html` | Render the page body once per language, wrapped in `.l-ko` and `.l-en` |
-| `_includes/about-body.html`, `_includes/career-body.html` | Page content for one language |
+| `_layouts/home.html` | Renders both tabs once per language: `.view-resume` and `.view-career` inside `.l-ko` and `.l-en` |
+| `_includes/about-body.html`, `_includes/career-body.html` | Resume tab and Career details tab content for one language |
 | `_includes/row.html`, `project.html`, `block.html`, `chips.html`, `contacts.html`, `link-line.html` | Shared pieces |
-| `_includes/head.html` | `<head>`. Sets the language before the page paints. |
-| `assets/js/lang.js` | KO / EN buttons |
+| `_includes/head.html` | `<head>`. Sets the language and tab before the page paints. |
+| `assets/js/site.js` | KO / EN buttons and the tab links (`data-view-link`), including the browser back button |
 | `css/resume.css` | All styles, including print |
 | `_includes/svg.html` | Icons: `email`, `github`, `blog`, `linkedin`; any other name shows a link icon |
 
-Both languages are in the HTML. CSS hides the one that isn't selected, so printing and copying only include the selected language. Without JavaScript the page shows Korean.
+Both languages and both tabs are in the HTML. CSS hides the ones that aren't selected, so printing and copying only include the selected language and tab. Without JavaScript the page shows Korean, with the two tabs one after the other.
 
 ## Resume data
 
@@ -106,7 +106,7 @@ experience:
     role: AI 엔지니어
     note: 채용연계형 인턴 후 전환     # optional, shown in parentheses after the role
     period: 2025.01 — 2025.12
-    summary: One line shown on the About page
+    summary: One line shown on the Resume tab
     projects:
       - title: Project title
         period: 2025.06 — 2025.08
@@ -167,10 +167,19 @@ activities:
     org: 연세대학교 공과대학 인공지능 학회
     url: https://example.com   # optional
     items:
-      - The first item is also shown on the About page.
+      - The first item is also shown on the Resume tab.
 ```
 
 ## Saving as PDF
+
+Each tab prints differently:
+
+| Tab | Printout |
+| --- | --- |
+| Resume | The resume only: profile, intro, experience list, education, projects, activities |
+| Career details | The application file: the resume (profile, intro, experience list, education) on the first page, then the career details starting on a new page |
+
+To submit an application, save the PDF from the Career details tab. The resume part at the front is hidden on screen and appears only in print.
 
 Select the language, then click the `$ watch --your-step > resume.pdf` button at the bottom right (or use the browser's print command) and choose "Save as PDF". On narrow screens the button shortens to `$ > resume.pdf`. Screen readers announce it as "PDF 저장" or "Save PDF". Navigation and the button are left out of the printout.
 
@@ -178,9 +187,11 @@ The browser names the saved file after the page title, for example `김주의 �
 
 ## Moving the resume to Google Docs
 
-1. Open the page and select the language.
+1. Open the page and select the language and tab.
 2. Select everything (Cmd+A or Ctrl+A) and copy it.
 3. Paste into a Google Doc.
+
+Copying only picks up what is on screen, so the print-only resume part of the Career details tab is not included. For the full application document, paste the Resume tab first and then the Career details tab.
 
 The markup uses headings, lists, bold text, and links, so these carry over. The two-column layout and the chip styling don't; each row pastes as "period" followed by "organization | role", and the tech stack pastes as "Tech stack: A, B, C". Navigation and the PDF button aren't selected.
 

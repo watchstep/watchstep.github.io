@@ -9,14 +9,14 @@ meta:
   description: Resume and career details of Juii Kim, AI engineer
 
 ui:
-  nav_about: About
+  nav_about: Resume
   nav_career: Career details
   experience: Experience
   education: Education
   projects: Projects
   activities: Activities
   view_all: View all career details →
-  back: ← Back to about
+  back: ← Back to resume
   pdf: Save PDF
   career_heading: Career details
   gpa: GPA

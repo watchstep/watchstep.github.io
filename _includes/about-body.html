@@ -1,3 +1,7 @@
+{%- comment -%}
+  The Resume tab. With compact=true it stops after Education; the Career details tab
+  uses that as the printed first page (resume) of the submission PDF.
+{%- endcomment -%}
 {% assign ab = include.r %}
 {% assign ab_ui = ab.ui %}
 <header class="page-header">
@@ -17,7 +21,7 @@
 <section class="section">
   <div class="section-head">
     <h2 class="section-title">{{ ab_ui.experience }}</h2>
-    <a class="section-more" href="{{ site.baseurl }}/career/">{{ ab_ui.view_all }}</a>
+    <a class="section-more" href="#career" data-view-link="career">{{ ab_ui.view_all }}</a>
   </div>
   {% for job in ab.experience %}
     {% include row.html period=job.period title=job.org role=job.role note=job.note desc=job.summary %}
@@ -33,6 +37,7 @@
   {% endfor %}
 </section>
 
+{% unless include.compact %}
 <section class="section">
   <h2 class="section-title">{{ ab_ui.projects }}</h2>
   {% for proj in ab.projects %}
@@ -46,3 +51,4 @@
     {% include row.html period=act.period title=act.title role=act.org desc=act.items.first %}
   {% endfor %}
 </section>
+{% endunless %}
