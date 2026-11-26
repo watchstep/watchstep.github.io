@@ -506,6 +506,73 @@ html[data-lang="en"] .lang-switch [data-set-lang="en"] {
   font-weight: 600;
 }
 
+/* Project blocks on one vertical line. Overview, problem, work, and result get a dot;
+   an action sits under the problem it answers ("문제 1" → "실행 1") without one. */
+.timeline {
+  margin-top: 0.9rem;
+}
+
+.timeline .block {
+  position: relative;
+  margin: 0;
+  padding: 0 0 0.9rem 1.6rem;
+}
+
+.timeline .block::before {
+  content: "";
+  position: absolute;
+  left: 7px;
+  top: 0;
+  bottom: 0;
+  width: 1px;
+  background: #d6d6d6;
+}
+
+.timeline .block:first-child::before {
+  top: 0.5rem;
+}
+
+.timeline .block:last-child {
+  padding-bottom: 0;
+}
+
+.timeline .block:last-child::before {
+  bottom: auto;
+  height: 0.5rem;
+}
+
+.timeline .block::after {
+  content: "";
+  position: absolute;
+  left: 2px;
+  top: 0.3rem;
+  box-sizing: border-box;
+  width: 11px;
+  height: 11px;
+  border: 1.5px solid #a8a8a8;
+  border-radius: 50%;
+  background: var(--bg);
+}
+
+.timeline .block-problem::after {
+  border-color: var(--accent);
+}
+
+.timeline .block-result::after {
+  border-color: var(--accent);
+  background: var(--accent);
+}
+
+.timeline .block-action::after {
+  content: none;
+}
+
+.timeline .block-overview .block-label,
+.timeline .block-problem .block-label,
+.timeline .block-work .block-label {
+  color: var(--muted);
+}
+
 .block-step {
   margin-top: 0.5rem;
   font-weight: 600;
@@ -736,6 +803,9 @@ html[data-lang="en"] .lang-switch [data-set-lang="en"] {
   .section-title,
   .company > .row,
   .project-title,
+  .project-meta,
+  .project-links,
+  .chips,
   .block-label,
   .block-heading,
   .block-step {

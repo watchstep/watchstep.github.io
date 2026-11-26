@@ -19,7 +19,16 @@
   {%- if pj.stack %}
   {% include chips.html items=pj.stack label=pj_ui.blocks.stack %}
   {%- endif %}
-  {%- for blk in pj.blocks %}
-  {% include block.html block=blk ui=pj_ui %}
-  {%- endfor %}
+  {%- comment -%}
+    Blocks sit on one vertical line. An action without its own suffix takes the number of
+    the problem before it, so the labels read "문제 1 → 실행 1", "문제 2 → 실행 2".
+  {%- endcomment -%}
+  {%- assign last_problem_num = nil %}
+  <div class="timeline">
+    {%- for blk in pj.blocks %}
+    {%- if blk.type == "problem" %}{% assign last_problem_num = blk.suffix %}{% endif %}
+    {%- if blk.type == "action" %}{% assign blk_num = last_problem_num %}{% else %}{% assign blk_num = nil %}{% endif %}
+    {% include block.html block=blk ui=pj_ui num=blk_num %}
+    {%- endfor %}
+  </div>
 </article>
