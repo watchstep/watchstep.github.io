@@ -67,7 +67,7 @@ experience:
             url: https://ai-risk-scenario.vercel.app/
           - label: synthesized-ai-risk-scenario.vercel.app
             url: https://synthesized-ai-risk-scenario.vercel.app/
-        stack: [Python, NumPy, "Agent Skills(Codex·Claude Code)"]
+        stack: [Python, NumPy, "Agent Skills (Codex · Claude Code)"]
         blocks:
           - type: overview
             items:
@@ -100,10 +100,8 @@ experience:
           - type: result
             items:
               - Generated 375 risk scenarios from 675 candidates after evidence review.
-              - Built 2,000 synthetic scenarios, 1,500 general and 500 assuming future AI.
-              - Simulated glaucoma and depression scenarios to quantify how AI use changes risk.
-              - "Severe glaucoma: estimated 10-year incidence of visual disability at 31.9% without AI and 30.9% with current-level AI."
-              - "Major depressive disorder: estimated 6-month suicide attempt rate at 22.14% without AI, 18.47% with appropriate AI use, and 24.19% with AI misuse."
+              - Built 2,000 synthetic scenarios in total through scenario expansion and validation.
+              - 'Simulated medical AI risk scenarios to <b>quantify how AI use changes risk</b>.<span class="item-note">e.g., Major depressive disorder: estimated 6-month suicide attempt rate at 22.14% without AI, 18.47% with appropriate AI use, and 24.19% with AI misuse.</span>'
 
   - org: Myeongil Yonsei Internal Medicine Clinic
     key: myeongil
@@ -150,7 +148,7 @@ experience:
 
   - org: JINHAKSA AI Team
     key: jinhaksa
-    preview: "~85% lower API cost · data for 13,000 companies · ranking in production"
+    preview: "~85% lower API cost · data for 13,000 companies · ranking logic upgrade"
     role: AI Engineer
     note: converted to full-time after a hiring-track internship
     period: Jan 2025 — Dec 2025
@@ -168,7 +166,7 @@ experience:
               - Industry codes and product or service lists missed the individual businesses of companies that run several.
               - Classifying by org chart worked for some large companies but could not be applied consistently to small and mid-sized ones.
           - type: action
-            heading: Set criteria for identifying business areas, and built an LLM pipeline that analyzes them from web sources from several perspectives
+            heading: Built an LLM pipeline that analyzes business areas from several perspectives using web sources
             items:
               - <b>Gave the LLM expert roles for finance, customers, and technology</b> to analyze business areas from each perspective.
               - Defined criteria per expert role, and kept a business area only when at least two of the three perspectives agreed.
@@ -187,7 +185,6 @@ experience:
               - Recorded each company's processing state as a checkpoint, so reruns resume from unprocessed companies.
           - type: result
             items:
-              - The business team confirmed the output was usable in practice.
               - Given only a company name, the pipeline identifies business areas and analyzes competitors in each.
               - Kept Gemini Grounding API cost down, <b>about 85% (roughly KRW 1.1 million) below the projected maximum for about 13,000 companies</b>.
 
@@ -219,13 +216,12 @@ experience:
           - type: action
             items:
               - Put the fit scores on the same scale before taking a weighted sum.
-              - Applied min-max normalization to the role and industry scores, mapping them to 0-100 while keeping their order.
-              - Mapped the seniority score to 0-100 as well, then took a weighted sum by importance to get the final score.
+              - Applied min-max normalization to the role and industry scores, mapping them to 0–100while keeping their order.
+              - Mapped the seniority score to 0–100as well, then took a weighted sum by importance to get the final score.
           - type: result
             items:
               - Fit, previously judged qualitatively, is now measured quantitatively.
               - The new ranking improved NDCG in offline evaluation and the quality of top recommendations.
-              - Shipped the new ranking logic to the production service.
 
       - title: Korean–English code-mixing dataset and embedding model evaluation
         period: Sep 2025
@@ -293,7 +289,7 @@ projects:
     blocks:
       - type: work
         items:
-          - Built a real-time sound recognition app for people with hearing impairments in Flutter.
+          - Built a real-time sound recognition app in Flutter for people with hearing impairments.
           - Recognizes specific sounds such as a baby crying or gunshots and sends the user real-time alerts.
       - type: result
         items:
@@ -359,7 +355,7 @@ activities:
     items:
       - Reviewed AI papers regularly as a member of cohorts 10–13.
       - Managed the society blog as part of the 11th-cohort external relations team.
-      - In an industry project with Linq, ran experiments on BM25 first-stage retrieval and LLaMA2-based second-stage reranking.
+      - In an industry project with Linq, ran experiments on BM25 first-stage retrieval and Llama 2-based second-stage reranking.
       - Won 3rd place at YAICON 2, the society's internal contest, with a singing voice conversion (SVC) project that fine-tuned a <a href="https://github.com/YIEys/model" target="_blank" rel="noopener noreferrer">Diff-SVC model</a> to convert singing into a teammate's voice.
 
   - title: Boostcamp AI Tech 5th
