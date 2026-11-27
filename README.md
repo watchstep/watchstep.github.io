@@ -70,7 +70,7 @@ Each language has its own file with the same structure.
 
 Keep the two files in sync: the same entries, in the same order. Entries appear in YAML order.
 
-Strings can contain trusted HTML. Use `<b>text</b>` for emphasis and `<a href="https://example.com" target="_blank" rel="noopener noreferrer">text</a>` for links; links in project text get an accent-colored underline. Quote a string that contains `: ` (colon and space).
+Strings can contain trusted HTML. Use `<b>text</b>` for emphasis and `<a href="https://example.com" target="_blank" rel="noopener noreferrer">text</a>` for links; links in project text get an accent-colored underline. To add an example under an item, append `<span class="item-note">예) …</span>`; it shows on its own line in smaller gray text. Quote a string that contains `: ` (colon and space), and use single quotes when it also contains double quotes.
 
 ### Top-level keys
 

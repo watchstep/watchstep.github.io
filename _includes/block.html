@@ -1,24 +1,32 @@
 {%- comment -%}
   One labeled block of a project: overview, problem, action, result, or work.
-  A block with a single item renders as a paragraph; more items render as a list.
+  The label sits on the same line as the block's heading, or, when there is no heading
+  and only one item, as that one sentence ("문제  기존 의료 AI 평가는 …").
+  Otherwise the items render as a list under the label.
   num: number for the label when the block has no suffix of its own (actions inherit
   the number of the problem they answer).
 {%- endcomment -%}
 {%- assign bk = include.block -%}
 {%- assign bk_ui = include.ui -%}
 {%- assign bk_num = bk.suffix | default: include.num -%}
+{%- capture bk_label -%}<p class="block-label">{{ bk_ui.blocks[bk.type] }}{% if bk_num %} {{ bk_num }}{% endif %}</p>{%- endcapture -%}
 <div class="block block-{{ bk.type }}">
   {%- if bk.heading %}
   <div class="block-head">
-    <p class="block-label">{{ bk_ui.blocks[bk.type] }}{% if bk_num %} {{ bk_num }}{% endif %}</p>
+    {{ bk_label }}
     <p class="block-heading">{{ bk.heading }}</p>
   </div>
+  {%- elsif bk.items.size == 1 %}
+  <div class="block-head">
+    {{ bk_label }}
+    <p class="block-text">{{ bk.items[0] }}</p>
+  </div>
   {%- else %}
-  <p class="block-label">{{ bk_ui.blocks[bk.type] }}{% if bk_num %} {{ bk_num }}{% endif %}</p>
+  {{ bk_label }}
   {%- endif %}
-  {%- if bk.items.size == 1 %}
+  {%- if bk.heading and bk.items.size == 1 %}
   <p class="block-text">{{ bk.items[0] }}</p>
-  {%- elsif bk.items %}
+  {%- elsif bk.items.size > 1 %}
   <ul>
     {%- for item in bk.items %}
     <li>{{ item }}</li>

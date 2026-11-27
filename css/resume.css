@@ -638,7 +638,16 @@ html[data-lang="en"] .lang-switch [data-set-lang="en"] {
   margin-bottom: 0.05rem;
 }
 
-/* Label and heading on one line: "실행 1  메타데이터 색인 기반 문서 단위 RAG". */
+/* An example under an item, on its own line: <span class="item-note">예) …</span>. */
+.item-note {
+  display: block;
+  margin-top: 0.1rem;
+  color: var(--chip-text);
+  font-size: 0.93em;
+}
+
+/* Label on the same line as the heading ("실행 1  메타데이터 색인 기반 문서 단위 RAG"),
+   or as the only sentence of a block ("문제  기존 의료 AI 평가는 …"). */
 .block-head {
   display: flex;
   align-items: baseline;
@@ -647,7 +656,8 @@ html[data-lang="en"] .lang-switch [data-set-lang="en"] {
 }
 
 .block-head .block-label,
-.block-head .block-heading {
+.block-head .block-heading,
+.block-head .block-text {
   margin-bottom: 0;
 }
 
@@ -655,7 +665,8 @@ html[data-lang="en"] .lang-switch [data-set-lang="en"] {
   flex: none;
 }
 
-.block-head .block-heading {
+.block-head .block-heading,
+.block-head .block-text {
   min-width: 0;
 }
 
