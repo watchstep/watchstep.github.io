@@ -479,9 +479,11 @@ html[data-lang="en"] .lang-switch [data-set-lang="en"] {
   overflow-wrap: anywhere;
 }
 
+/* Project URLs in the accent blue with a light blue underline, so they read as links. */
 .project-links a {
+  color: var(--accent);
   text-decoration: underline;
-  text-decoration-color: var(--line);
+  text-decoration-color: #9dbdfd;
   text-underline-offset: 0.2em;
 }
 
@@ -614,6 +616,12 @@ html[data-lang="en"] .lang-switch [data-set-lang="en"] {
 .view-career .project-list {
   font-family: var(--font-body);
   letter-spacing: -0.015em;
+}
+
+/* 14.5px body text: a touch larger than the 14px page base, for Pretendard. */
+.timeline,
+.view-career .project-list {
+  font-size: 0.90625rem;
 }
 
 .timeline {
