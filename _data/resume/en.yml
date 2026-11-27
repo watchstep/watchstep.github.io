@@ -216,8 +216,7 @@ experience:
           - type: action
             items:
               - Put the fit scores on the same scale before taking a weighted sum.
-              - Applied min-max normalization to the role and industry scores, mapping them to 0–100while keeping their order.
-              - Mapped the seniority score to 0–100as well, then took a weighted sum by importance to get the final score.
+              - Mapped the role and industry scores to 0–100 with min-max normalization, keeping their order, then took a weighted sum to get the final score.
           - type: result
             items:
               - Fit, previously judged qualitatively, is now measured quantitatively.
