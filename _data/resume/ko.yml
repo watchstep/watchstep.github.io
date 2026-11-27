@@ -65,8 +65,6 @@ experience:
         links:
           - label: ai-risk-scenario.vercel.app
             url: https://ai-risk-scenario.vercel.app/
-          - label: synthesized-ai-risk-scenario.vercel.app
-            url: https://synthesized-ai-risk-scenario.vercel.app/
         stack: [Python, NumPy, "Agent Skills (Codex · Claude Code)"]
         blocks:
           - type: overview
@@ -99,7 +97,7 @@ experience:
                   - Monte Carlo 시뮬레이션으로 반복 샘플링하여 피해 확률을 추정함.
           - type: result
             items:
-              - 후보 675개 중 근거 검토를 거쳐 위험 시나리오 375개를 생성함.
+              - 후보 675개 중 근거 검토를 거쳐 <a href="https://ai-risk-scenario.vercel.app/" target="_blank" rel="noopener noreferrer">위험 시나리오 375개를 생성</a>함.
               - 시나리오 확장 및 검증을 통해, 총 2,000개 합성 시나리오를 구축함.
               - '의료 AI 위험 시나리오를 시뮬레이션하여 <b>AI 사용에 따른 위험 차이를 정량화</b>함.<span class="item-note">예) 주요우울장애: 6개월 내 자살 시도 비율은 AI 미사용 시 22.14%, 적절한 AI 활용 시 18.47%, AI 오용 시 24.19%로 추정함.</span>'
 

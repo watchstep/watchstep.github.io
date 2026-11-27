@@ -65,8 +65,6 @@ experience:
         links:
           - label: ai-risk-scenario.vercel.app
             url: https://ai-risk-scenario.vercel.app/
-          - label: synthesized-ai-risk-scenario.vercel.app
-            url: https://synthesized-ai-risk-scenario.vercel.app/
         stack: [Python, NumPy, "Agent Skills (Codex · Claude Code)"]
         blocks:
           - type: overview
@@ -99,7 +97,7 @@ experience:
                   - Estimated the probability of harm with Monte Carlo simulation using repeated sampling.
           - type: result
             items:
-              - Generated 375 risk scenarios from 675 candidates after evidence review.
+              - <a href="https://ai-risk-scenario.vercel.app/" target="_blank" rel="noopener noreferrer">Generated 375 risk scenarios</a> from 675 candidates after evidence review.
               - Built 2,000 synthetic scenarios in total through scenario expansion and validation.
               - 'Simulated medical AI risk scenarios to <b>quantify how AI use changes risk</b>.<span class="item-note">e.g., Major depressive disorder: estimated 6-month suicide attempt rate at 22.14% without AI, 18.47% with appropriate AI use, and 24.19% with AI misuse.</span>'
 
