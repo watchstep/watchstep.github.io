@@ -252,7 +252,7 @@ experience:
           - type: result
             items:
               - Recommended gemini-embedding-001 as the candidate model for the service, weighing quality, cost, and latency.
-              - <b>Released the Korean–English code-mixing STS dataset on Hugging Face</b> (340+ downloads).
+              - <b>Released the Korean–English code-mixing STS dataset on <a href="https://huggingface.co/datasets/watchstep/ko-en-code-mixing-sts" target="_blank" rel="noopener noreferrer">Hugging Face</a></b> (340+ downloads).
 
 education:
   - school: Yonsei University

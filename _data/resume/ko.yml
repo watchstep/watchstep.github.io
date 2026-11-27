@@ -252,7 +252,7 @@ experience:
           - type: result
             items:
               - 성능, 비용 및 응답 시간을 고려해 gemini-embedding-001을 서비스에 활용할 후보 임베딩 모델로 제안함.
-              - 한국어-영어 코드 믹싱 <b>STS 데이터셋을 구축해 Hugging Face에 공개</b>함. (누적 다운로드 340회 이상)
+              - 한국어-영어 코드 믹싱 <b>STS 데이터셋을 구축해 <a href="https://huggingface.co/datasets/watchstep/ko-en-code-mixing-sts" target="_blank" rel="noopener noreferrer">Hugging Face에 공개</a></b>함. (누적 다운로드 340회 이상)
 
 education:
   - school: 연세대학교
