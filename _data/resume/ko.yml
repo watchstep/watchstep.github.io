@@ -21,6 +21,7 @@ ui:
   career_heading: 경력기술서
   gpa: 학점
   courses: 이수 과목
+  contribution: 기여도
   language: 언어 선택
   view_detail: 경력기술서에서 보기
   print_footer_career: 이력서 및 경력기술서
@@ -56,12 +57,13 @@ experience:
     key: mlai
     preview: "위험 시나리오 375개 · 합성 시나리오 2,000개 구축"
     role: 학생 연구원
-    period: 2026.07 — 현재
+    period: 2026.07 — 2026.11.30
     summary: 한국 인공지능안전연구소(AISI) ‘의료 분야 AI 위험 메커니즘 분석 및 시나리오 기반 리스크 모델링’ 연구 과제 참여
     projects:
       - title: 의료 분야 AI 위험 메커니즘 분석 및 시나리오 기반 리스크 모델링
-        period: 2026.07 — 현재
+        period: 2026.07 — 2026.11.30
         team: 3인 1팀 연구 및 구현
+        contribution: 40
         links:
           - label: ai-risk-scenario.vercel.app
             url: https://ai-risk-scenario.vercel.app/
@@ -111,6 +113,7 @@ experience:
       - title: 의료 문서 기반 카카오톡 AI 챗봇 설계 및 개발
         period: 2026.04 — 2026.06
         team: 내과의원 외주 개발 · 요구사항 정의·설계·개발·배포
+        contribution: 100
         stack: [Python, Kakao OpenBuilder Skill, FastAPI, Firestore, Gemini API, Google Cloud Run]
         blocks:
           - type: overview
@@ -155,6 +158,7 @@ experience:
       - title: 기업 사업 영역과 영역별 경쟁사 분석 LLM 파이프라인 설계 및 구현
         period: 2025.06 — 2025.08
         team: 단독 개발
+        contribution: 100
         stack: [Python, Gemini API, Google Cloud Monitoring, Pandas]
         blocks:
           - type: problem
@@ -189,6 +193,7 @@ experience:
       - title: AI 다이렉트 소싱 서비스 ‘인재Pick’ 추천 랭킹 로직 고도화
         period: 2025.01 — 2025.05
         team: 2인 1팀 서비스 개발
+        contribution: 30
         stack: [SQL, Neo4j, Python, Pandas, NumPy, scikit-learn]
         blocks:
           - type: overview
@@ -203,6 +208,7 @@ experience:
               - 실제 적합도와 관계없이, 검색 건수가 많은 이력서가 상위에 추천됨.
           - type: action
             items:
+              - 추천 랭킹 로직 고도화를 단독으로 맡음.
               - 다양한 점수 보정 방법(로그·거듭제곱·분위수 변환·클리핑)을 비교함.
               - 점수 순서는 유지하면서도, 과도하게 누적된 점수의 영향을 완화하는 로그 변환을 적용함.
           - type: problem
@@ -223,6 +229,7 @@ experience:
       - title: 한국어-영어 코드 믹싱 데이터셋 구축 및 임베딩 모델 평가
         period: 2025.09
         team: 단독 개발
+        contribution: 100
         links:
           - label: huggingface.co/datasets/watchstep/ko-en-code-mixing-sts
             url: https://huggingface.co/datasets/watchstep/ko-en-code-mixing-sts
@@ -265,6 +272,7 @@ projects:
     preview: "실시간 웹 검색을 근거로 최신 정보 답변"
     period: 2023.06 — 2023.07
     context: 부스트캠프 AI Tech 최종 팀 프로젝트
+    contribution: 25
     url: https://github.com/boostcampaitech5/level3_recsys_finalproject-recsys-11
     blocks:
       - type: work
@@ -282,6 +290,7 @@ projects:
     preview: "Google Solution Challenge 2023 Global Top 10"
     period: 2023.01 — 2023.03
     context: Google Solution Challenge 2023 팀 프로젝트
+    contribution: 35
     url: https://github.com/gdsc-ys/hearsitter-flutter
     blocks:
       - type: work
@@ -297,6 +306,7 @@ projects:
     preview: "Recall@10 약 70% 개선 · Private 5위"
     period: 2023.05 — 2023.06
     context: 부스트캠프 AI Tech 내부 경진대회
+    contribution: 25
     url: https://github.com/boostcampaitech5/level2_movierecommendation-recsys-11
     blocks:
       - type: work
@@ -313,6 +323,7 @@ projects:
     preview: "F1 Score 약 58.3% 개선"
     period: 2024.07 — 2024.08
     context: LG Aimers 5기 온라인 해커톤
+    contribution: 40
     url: https://github.com/watchstep/YAIMERS
     blocks:
       - type: work
@@ -330,6 +341,7 @@ projects:
     preview: "사회 갈등 주제와 시기별 변화 도출"
     period: 2022.05 — 2022.07
     context: ‘텍스트정보처리론’ 강의 팀 프로젝트
+    contribution: 45
     url: https://github.com/LIS3813/LIS3813
     blocks:
       - type: work

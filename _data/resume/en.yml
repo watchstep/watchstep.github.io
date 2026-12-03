@@ -21,6 +21,7 @@ ui:
   career_heading: Career Description
   gpa: GPA
   courses: Coursework
+  contribution: Contribution
   language: Language
   view_detail: View in career description
   print_footer_career: Resume and Career Description
@@ -56,12 +57,13 @@ experience:
     key: mlai
     preview: "375 risk scenarios · 2,000 synthetic scenarios"
     role: Student Researcher
-    period: Jul 2026 — Present
+    period: Jul 2026 — Nov 30, 2026
     summary: Research project for the Korea AI Safety Institute (AISI) on medical AI risk mechanisms and scenario-based risk modeling
     projects:
       - title: Medical AI risk mechanism analysis and scenario-based risk modeling
-        period: Jul 2026 — Present
+        period: Jul 2026 — Nov 30, 2026
         team: 3-person team, research and implementation
+        contribution: 40
         links:
           - label: ai-risk-scenario.vercel.app
             url: https://ai-risk-scenario.vercel.app/
@@ -111,6 +113,7 @@ experience:
       - title: KakaoTalk AI chatbot over medical documents
         period: Apr 2026 — Jun 2026
         team: Contract for an internal medicine clinic · requirements, design, development, deployment
+        contribution: 100
         stack: [Python, Kakao OpenBuilder Skill, FastAPI, Firestore, Gemini API, Google Cloud Run]
         blocks:
           - type: overview
@@ -155,6 +158,7 @@ experience:
       - title: LLM pipeline for analyzing companies' business areas and competitors
         period: Jun 2025 — Aug 2025
         team: Solo
+        contribution: 100
         stack: [Python, Gemini API, Google Cloud Monitoring, Pandas]
         blocks:
           - type: problem
@@ -189,6 +193,7 @@ experience:
       - title: Ranking logic upgrade for Talent Pick, an AI direct-sourcing service
         period: Jan 2025 — May 2025
         team: 2-person team, service development
+        contribution: 30
         stack: [SQL, Neo4j, Python, Pandas, NumPy, scikit-learn]
         blocks:
           - type: overview
@@ -203,6 +208,7 @@ experience:
               - Resumes with more search hits ranked higher, regardless of their real fit.
           - type: action
             items:
+              - Independently upgraded the ranking logic.
               - Compared score adjustment methods (log, power, and quantile transforms, and clipping).
               - Applied a log transform that keeps the order of scores while easing the effect of over-accumulated scores.
           - type: problem
@@ -223,6 +229,7 @@ experience:
       - title: Korean–English code-mixing dataset and embedding model evaluation
         period: Sep 2025
         team: Solo
+        contribution: 100
         links:
           - label: huggingface.co/datasets/watchstep/ko-en-code-mixing-sts
             url: https://huggingface.co/datasets/watchstep/ko-en-code-mixing-sts
@@ -265,6 +272,7 @@ projects:
     preview: "Up-to-date answers grounded in live web search"
     period: Jun 2023 — Jul 2023
     context: Boostcamp AI Tech final team project
+    contribution: 25
     url: https://github.com/boostcampaitech5/level3_recsys_finalproject-recsys-11
     blocks:
       - type: work
@@ -282,6 +290,7 @@ projects:
     preview: "Google Solution Challenge 2023 Global Top 10"
     period: Jan 2023 — Mar 2023
     context: Google Solution Challenge 2023 team project
+    contribution: 35
     url: https://github.com/gdsc-ys/hearsitter-flutter
     blocks:
       - type: work
@@ -297,6 +306,7 @@ projects:
     preview: "Recall@10 up ~70% · 5th on the private leaderboard"
     period: May 2023 — Jun 2023
     context: Boostcamp AI Tech internal competition
+    contribution: 25
     url: https://github.com/boostcampaitech5/level2_movierecommendation-recsys-11
     blocks:
       - type: work
@@ -313,6 +323,7 @@ projects:
     preview: "F1 score up ~58.3%"
     period: Jul 2024 — Aug 2024
     context: LG Aimers 5th online hackathon
+    contribution: 40
     url: https://github.com/watchstep/YAIMERS
     blocks:
       - type: work
@@ -330,6 +341,7 @@ projects:
     preview: "Social conflict topics and how they shifted over time"
     period: May 2022 — Jul 2022
     context: Team project for the Text Information Processing course
+    contribution: 45
     url: https://github.com/LIS3813/LIS3813
     blocks:
       - type: work

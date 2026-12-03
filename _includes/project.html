@@ -6,7 +6,11 @@
 {%- assign pj_ui = include.ui -%}
 <article class="project"{% if pj.key %} data-anchor="{{ pj.key }}" data-anchor-title="{{ pj.title | escape }}"{% endif %}>
   <h3 class="project-title">{{ pj.title }}</h3>
-  <p class="project-meta">{{ pj.period }}{% if pj.team %} · {{ pj.team }}{% elsif pj.context %} · {{ pj.context }}{% endif %}</p>
+  <p class="project-meta">
+    {{- pj.period -}}
+    {%- if pj.team %} · {{ pj.team }}{% elsif pj.context %} · {{ pj.context }}{% endif -%}
+    {%- if pj.contribution %} ({{ pj_ui.contribution }} {{ pj.contribution }}%){% endif -%}
+  </p>
   {%- if pj.links %}
   <p class="project-links">
     {%- for link in pj.links -%}
