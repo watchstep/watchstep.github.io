@@ -6,6 +6,7 @@ meta:
   titles:
     about: 김주의 — 이력서
     career: 김주의 — 경력기술서
+    projects: 김주의 — 프로젝트
   description: AI 엔지니어 김주의의 이력서와 경력기술서
 
 ui:
@@ -26,6 +27,15 @@ ui:
   view_detail: 경력기술서에서 보기
   print_footer_career: 이력서 및 경력기술서
   print_next: 경력기술서는 다음 쪽부터 이어집니다 →
+  catalog_links:
+    demo: "데모"
+    writeup: "개발 글"
+    post1: "개발 기록 1"
+    post2: "개발 기록 2"
+    dataset: "Hugging Face 데이터셋"
+    github: "GitHub"
+    yaicon_award: "YAICON 수상"
+    award: "Google Developers Blog·Top 10 발표"
   blocks:
     overview: 개요
     problem: 문제
@@ -61,6 +71,7 @@ experience:
     summary: 한국 인공지능안전연구소(AISI) ‘의료 분야 AI 위험 메커니즘 분석 및 시나리오 기반 리스크 모델링’ 연구 과제 참여
     projects:
       - title: 의료 분야 AI 위험 메커니즘 분석 및 시나리오 기반 리스크 모델링
+        catalog_key: medical-ai-risk
         period: 2026.07 — 2026.11.30
         team: 3인 1팀 연구 및 구현
         contribution: 40
@@ -111,6 +122,7 @@ experience:
     summary: 의료 기록 기반 카카오톡 AI 챗봇 설계 및 개발
     projects:
       - title: 의료 문서 기반 카카오톡 AI 챗봇 설계 및 개발
+        catalog_key: medical-chatbot
         period: 2026.04 — 2026.06
         team: 내과의원 외주 개발 · 요구사항 정의·설계·개발·배포
         contribution: 100
@@ -156,6 +168,7 @@ experience:
     summary: 채용 플랫폼 ‘캐치’ 관련 AI 서비스 기획 및 개발
     projects:
       - title: 기업 사업 영역과 영역별 경쟁사 분석 LLM 파이프라인 설계 및 구현
+        catalog_key: business-area-analysis
         period: 2025.06 — 2025.08
         team: 단독 개발
         contribution: 100
@@ -191,6 +204,7 @@ experience:
               - Gemini Grounding API 비용을 최소화하여 <b>약 1.3만 개 데이터 생성 기준, 최대 예상치 대비 약 85%(약 110만 원) 절감</b>.
 
       - title: AI 다이렉트 소싱 서비스 ‘인재Pick’ 추천 랭킹 로직 고도화
+        catalog_key: talent-pick
         period: 2025.01 — 2025.05
         team: 2인 1팀 서비스 개발
         contribution: 30
@@ -227,6 +241,7 @@ experience:
               - 랭킹 로직을 개선해 오프라인 평가의 <b>NDCG 성능을 개선</b>하고, 상위권 <b>추천 품질을 높임</b>.
 
       - title: 한국어-영어 코드 믹싱 데이터셋 구축 및 임베딩 모델 평가
+        catalog_key: code-mixing
         period: 2025.09
         team: 단독 개발
         contribution: 100
@@ -257,7 +272,7 @@ experience:
           - type: result
             items:
               - 성능, 비용 및 응답 시간을 고려해 gemini-embedding-001을 서비스에 활용할 후보 임베딩 모델로 제안함.
-              - 한국어-영어 코드 믹싱 <b>STS 데이터셋을 구축해 <a href="https://huggingface.co/datasets/watchstep/ko-en-code-mixing-sts" target="_blank" rel="noopener noreferrer">Hugging Face에 공개</a></b>함. (누적 다운로드 340회 이상)
+              - 한국어-영어 코드 믹싱 <b>STS 데이터셋을 구축해 <a href="https://huggingface.co/datasets/watchstep/ko-en-code-mixing-sts" target="_blank" rel="noopener noreferrer">Hugging Face에 공개</a></b>함. (다운로드 360회 이상)
 
 education:
   - school: 연세대학교
@@ -402,3 +417,113 @@ activities:
     items:
       - 스터디장으로서, Unity ML-Agents 팀의 스터디를 운영함.
       - PyTorch와 Unity ML-Agents 기반 게임 개발과 강화학습 기초를 학습함.
+
+project_catalog:
+  - key: medical-ai-risk
+    year: 2026
+    description: "한국 인공지능안전연구소(AISI) 산학협력 연구과제"
+    links:
+      - label: demo
+
+  - key: medical-chatbot
+    year: 2026
+    description: "명일연세내과의원 · RAG 기반 검사 결과 검색과 답변 생성"
+    links:
+      - label: post1
+        url: https://blog.watchstep.site/posts/emr_rag_kakaotalk_chatbot_1/
+      - label: post2
+        url: https://blog.watchstep.site/posts/emr_rag_kakaotalk_chatbot_2/
+
+  - key: code-mixing
+    year: 2025
+    description: "진학사 AI팀 · 한영 혼용 데이터셋 구축 및 임베딩 성능 비교"
+    links:
+      - label: dataset
+
+  - key: business-area-analysis
+    year: 2025
+    description: "진학사 AI팀 · 약 1.3만 개 기업의 사업 영역 데이터 생성 자동화"
+    links:
+      - career: jinhaksa
+
+  - key: talent-pick
+    year: 2025
+    description: "진학사 AI팀 · AI 다이렉트 소싱 서비스의 추천 품질 개선"
+    links:
+      - career: jinhaksa
+
+  - key: on-device-inference
+    year: 2024
+    title: "On-Device 시스템에서 LLM의 Inference 최적화"
+    description: "Samsung AI/CE Challenge 2024 · Jetson AGX Orin 환경에서 Phi-3의 GGUF 변환과 Speculative Decoding 실험"
+    links:
+      - label: github
+        url: https://github.com/watchstep/Efficient-SLM-Inference
+
+  - key: semiconductor
+    year: 2024
+    description: "LG Aimers 5기 온라인 해커톤 · 반도체 제품의 이상 여부 판별"
+    links:
+      - label: github
+
+  - key: linq-reranking
+    year: 2023
+    title: "Retrieval-Optimized Sentence/Paragraph Embeddings"
+    description: "Linq 산학협력 · BM25 기반 1단계 검색 및 Llama 2 기반 리랭킹 실험"
+    links:
+      - label: github
+        url: https://github.com/watchstep/rerank
+
+  - key: howcan
+    year: 2023
+    description: "부스트캠프 AI Tech 5기 최종 팀 프로젝트· 웹 검색 기반 대화형 AI 서비스 개발"
+    links:
+      - label: github
+
+  - key: movie
+    year: 2023
+    description: "부스트캠프 AI Tech 5기 내부 경진 대회 · MovieLens 기반 영화 추천"
+    links:
+      - label: github
+
+  - key: singing-voice-conversion
+    year: 2023
+    title: "노래민수야고마워"
+    description: "YAICON 2기 3등(교내 학회 콘테스트) · Diff-SVC 기반 노래 음성 변환"
+    links:
+      - label: github
+        url: https://github.com/YIEys/model
+      - label: yaicon_award
+        url: https://github.com/yonsei-YAI/yonsei-YAI
+
+  - key: hearsitter
+    year: 2023
+    description: "청각장애인을 위한 실시간 소리 인식 애플리케이션 · Google Solution Challenge Global Top 10"
+    links:
+      - label: github
+      - label: award
+        url: https://developers.googleblog.com/ko/meet-the-students-using-google-technologies-to-address-the-uns-sustainability-goals-around-the-globe/
+
+  - key: jejueo-tts
+    year: 2022
+    title: "제주어 Text-to-Speech"
+    description: "개인 프로젝트  · Glow-TTS와 HiFi-GAN 모델을 활용한 제주어 TTS"
+    links:
+      - label: writeup
+        url: https://blog.watchstep.site/posts/jejueo_tts/
+      - label: github
+        url: https://github.com/watchstep/glow-tts-jejueo
+
+  - key: what-is-jazz
+    year: 2022
+    title: "재즈가 뭐라고 생각하세요?"
+    description: "개인 프로젝트 · Flutter 기반 재즈 음악 플레이어 UI"
+    links:
+      - label: github
+        url: https://github.com/watchstep/what-is-jazz
+
+  - key: text-mining
+    year: 2022
+    description: "연세대학교 '텍스트정보처리론' 강의 팀 프로젝트 · 사회 갈등 주제와 시기별 변화 분석"
+    links:
+      - label: github

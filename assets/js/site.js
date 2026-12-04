@@ -1,4 +1,4 @@
-// KO/EN switch, Resume/Career Description tabs, and jumps from a Resume row to its entry
+// KO/EN switch, tab navigation, and jumps from a Resume row to its entry
 // in Career Description (#career-<key>). The initial language and tab are set inline in
 // _includes/head.html before the page paints; this file wires up the controls.
 (function () {
@@ -14,10 +14,11 @@
   }
 
   function currentView() {
-    return root.getAttribute('data-view') === 'career' ? 'career' : 'resume';
+    return root.getAttribute('data-view') || 'resume';
   }
 
   function parseHash() {
+    if (location.hash === '#projects') return { view: 'projects', key: null };
     var match = /^#career(?:-(.+))?$/.exec(location.hash);
     return match ? { view: 'career', key: match[1] || null } : { view: 'resume', key: null };
   }
@@ -108,9 +109,9 @@
     syncControls();
   }
 
-  // view: 'resume' or 'career'; key: entry to open in Career Description (optional).
   function setView(view, key, addToHistory) {
-    var hash = view === 'career' ? (key ? '#career-' + key : '#career') : '';
+    var hash = view === 'resume' ? '' : '#' + view;
+    if (view === 'career' && key) hash += '-' + key;
     if (addToHistory && location.hash !== hash) {
       history.pushState(null, '', hash || location.pathname + location.search);
     }
@@ -148,6 +149,9 @@
       if (key) returnKey = key;
       setView(link.getAttribute('data-view-link'), key, true);
       if (link.hasAttribute('data-return')) returnToRow();
+      if (link.closest('.view-projects')) {
+        document.querySelector('.topnav-links [aria-current="page"]').focus({ preventScroll: true });
+      }
     });
   }
 

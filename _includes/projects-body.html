@@ -1,0 +1,38 @@
+{% assign catalog_resume = include.r %}
+{% assign project_sources = catalog_resume.projects %}
+{% for job in catalog_resume.experience %}
+  {% assign project_sources = project_sources | concat: job.projects %}
+{% endfor %}
+{% assign project_years = catalog_resume.project_catalog | group_by: "year" %}
+
+<h1 class="title">{{ catalog_resume.ui.projects }}</h1>
+<div class="catalog-years">
+  {% for year in project_years %}
+  <section class="catalog-year">
+    <h2 class="section-title">{{ year.name }}</h2>
+    <div class="catalog-entries">
+      {% for entry in year.items %}
+      {% assign source = project_sources | where: "key", entry.key | first %}
+      {% unless source %}
+        {% assign source = project_sources | where: "catalog_key", entry.key | first %}
+      {% endunless %}
+      <article>
+        <h3 class="project-title">{{ entry.title | default: source.title | escape }}</h3>
+        <p class="catalog-description">{{ entry.description | escape }}</p>
+        <p class="project-links">
+          {% for link in entry.links %}
+          {% if link.career %}
+          <a href="#career-{{ link.career }}" data-view-link="career" data-anchor-key="{{ link.career }}">{{ catalog_resume.ui.nav_career }}</a>
+          {% else %}
+          {% assign url = link.url | default: source.url | default: source.links.first.url %}
+          <a href="{{ url | escape }}" target="_blank" rel="noopener noreferrer">{{ catalog_resume.ui.catalog_links[link.label] | escape }}</a>
+          {% endif %}
+          {% endfor %}
+        </p>
+      </article>
+      {% endfor %}
+    </div>
+  </section>
+  {% endfor %}
+</div>
+<p class="back"><a href="{{ site.baseurl }}/" data-view-link="resume">{{ catalog_resume.ui.back }}</a></p>

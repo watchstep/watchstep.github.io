@@ -35,9 +35,14 @@ html:not([data-lang="en"]) .l-en {
   display: none !important;
 }
 
-/* Only the selected tab is shown. Without JS (no data-view) both tabs show, one after the other. */
+/* Without JS, keep the original Resume and Career Description visible. */
 html[data-view="career"] .view-resume,
-html[data-view="resume"] .view-career {
+html[data-view="resume"] .view-career,
+html[data-view="projects"] .view-resume,
+html[data-view="projects"] .view-career,
+html[data-view="projects"] .pdf-button,
+html:not([data-view="projects"]) .view-projects,
+html:not([data-view]) .topnav-links [data-view-link="projects"] {
   display: none !important;
 }
 
@@ -135,7 +140,8 @@ strong {
 
 /* Keyed on html[data-view] (set before paint) so the active tab shows without waiting for JS. */
 html[data-view="resume"] .topnav-links [data-view-link="resume"],
-html[data-view="career"] .topnav-links [data-view-link="career"] {
+html[data-view="career"] .topnav-links [data-view-link="career"],
+html[data-view="projects"] .topnav-links [data-view-link="projects"] {
   color: var(--text);
   border-bottom-color: var(--text);
 }
@@ -491,6 +497,52 @@ html[data-lang="en"] .lang-switch [data-set-lang="en"] {
   text-decoration-color: var(--accent);
 }
 
+.catalog-years {
+  margin-top: 1.25rem;
+}
+
+.catalog-year {
+  display: grid;
+  grid-template-columns: 4.5rem minmax(0, 1fr);
+  gap: 0.75rem;
+  border-top: 1px solid var(--line);
+  padding: 0.85rem 0;
+}
+
+.catalog-year:last-child {
+  border-bottom: 1px solid var(--line);
+}
+
+.catalog-entries {
+  display: grid;
+  gap: 0.75rem;
+}
+
+.catalog-entries article {
+  overflow-wrap: anywhere;
+}
+
+.catalog-entries .project-title,
+.catalog-description {
+  font-family: var(--font-body);
+  letter-spacing: -0.015em;
+}
+
+.catalog-entries .project-title {
+  font-size: 0.9375rem;
+}
+
+.catalog-description {
+  color: var(--muted);
+  font-size: 0.8125rem;
+}
+
+.catalog-entries .project-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.15rem 0.85rem;
+}
+
 .chips {
   margin-top: 0.6rem;
   line-height: 1;
@@ -789,6 +841,21 @@ html[data-lang="en"] .lang-switch [data-set-lang="en"] {
   /* "$ > resume.pdf" on narrow screens so the button doesn't cover the text. */
   .prompt-cmd {
     display: none;
+  }
+}
+
+@media (max-width: 420px) {
+  .topnav {
+    gap: 0.75rem;
+  }
+
+  .topnav-links {
+    flex-wrap: wrap;
+    gap: 0.3rem 0.75rem;
+  }
+
+  .catalog-year {
+    grid-template-columns: 2.5rem minmax(0, 1fr);
   }
 }
 

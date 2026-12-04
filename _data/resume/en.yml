@@ -6,6 +6,7 @@ meta:
   titles:
     about: Juii Kim — Resume
     career: Juii Kim — Career Description
+    projects: Juii Kim — Projects
   description: Resume and career description of Juii Kim, AI engineer
 
 ui:
@@ -26,6 +27,15 @@ ui:
   view_detail: View in career description
   print_footer_career: Resume and Career Description
   print_next: Career Description continues on the next page →
+  catalog_links:
+    demo: "Demo"
+    writeup: "Write-up"
+    post1: "Write-up 1"
+    post2: "Write-up 2"
+    dataset: "Hugging Face dataset"
+    github: "GitHub"
+    yaicon_award: "YAICON award"
+    award: "Google Developers Blog·Top 10 finalists"
   blocks:
     overview: Overview
     problem: Problem
@@ -61,6 +71,7 @@ experience:
     summary: Research project for the Korea AI Safety Institute (AISI) on medical AI risk mechanisms and scenario-based risk modeling
     projects:
       - title: Medical AI risk mechanism analysis and scenario-based risk modeling
+        catalog_key: medical-ai-risk
         period: Jul 2026 — Nov 30, 2026
         team: 3-person team, research and implementation
         contribution: 40
@@ -111,6 +122,7 @@ experience:
     summary: Designed and built a KakaoTalk AI chatbot that answers questions about patients' medical records
     projects:
       - title: KakaoTalk AI chatbot over medical documents
+        catalog_key: medical-chatbot
         period: Apr 2026 — Jun 2026
         team: Contract for an internal medicine clinic · requirements, design, development, deployment
         contribution: 100
@@ -156,6 +168,7 @@ experience:
     summary: Planned and built AI services for CATCH, JINHAKSA's hiring platform
     projects:
       - title: LLM pipeline for analyzing companies' business areas and competitors
+        catalog_key: business-area-analysis
         period: Jun 2025 — Aug 2025
         team: Solo
         contribution: 100
@@ -191,6 +204,7 @@ experience:
               - Kept Gemini Grounding API cost down, <b>about 85% (roughly KRW 1.1 million) below the projected maximum for about 13,000 companies</b>.
 
       - title: Ranking logic upgrade for Talent Pick, an AI direct-sourcing service
+        catalog_key: talent-pick
         period: Jan 2025 — May 2025
         team: 2-person team, service development
         contribution: 30
@@ -227,6 +241,7 @@ experience:
               - The new ranking improved NDCG in offline evaluation and the quality of top recommendations.
 
       - title: Korean–English code-mixing dataset and embedding model evaluation
+        catalog_key: code-mixing
         period: Sep 2025
         team: Solo
         contribution: 100
@@ -257,7 +272,7 @@ experience:
           - type: result
             items:
               - Recommended gemini-embedding-001 as the candidate model for the service, weighing quality, cost, and latency.
-              - <b>Released the Korean–English code-mixing STS dataset on <a href="https://huggingface.co/datasets/watchstep/ko-en-code-mixing-sts" target="_blank" rel="noopener noreferrer">Hugging Face</a></b> (340+ downloads).
+              - <b>Released the Korean–English code-mixing STS dataset on <a href="https://huggingface.co/datasets/watchstep/ko-en-code-mixing-sts" target="_blank" rel="noopener noreferrer">Hugging Face</a></b> (360+ downloads).
 
 education:
   - school: Yonsei University
@@ -402,3 +417,113 @@ activities:
     items:
       - Ran the Unity ML-Agents team's study group as study lead.
       - Learned game development with PyTorch and Unity ML-Agents, and the basics of reinforcement learning.
+
+project_catalog:
+  - key: medical-ai-risk
+    year: 2026
+    description: "Industry–academia research project with the Korea AI Safety Institute (AISI)"
+    links:
+      - label: demo
+
+  - key: medical-chatbot
+    year: 2026
+    description: "Myeongil Yonsei Internal Medicine · RAG for retrieving test results and generating answers"
+    links:
+      - label: post1
+        url: https://blog.watchstep.site/posts/emr_rag_kakaotalk_chatbot_1/
+      - label: post2
+        url: https://blog.watchstep.site/posts/emr_rag_kakaotalk_chatbot_2/
+
+  - key: code-mixing
+    year: 2025
+    description: "JINHAKSA AI Team · Korean–English code-mixing dataset and embedding model comparison"
+    links:
+      - label: dataset
+
+  - key: business-area-analysis
+    year: 2025
+    description: "JINHAKSA AI Team · Automated business-area data generation for about 13,000 companies"
+    links:
+      - career: jinhaksa
+
+  - key: talent-pick
+    year: 2025
+    description: "JINHAKSA AI Team · Improved recommendation quality for AI direct sourcing"
+    links:
+      - career: jinhaksa
+
+  - key: on-device-inference
+    year: 2024
+    title: "Optimizing LLM Inference for On-Device Systems"
+    description: "Samsung AI/CE Challenge 2024 · Experiments with Phi-3 GGUF conversion and speculative decoding on Jetson AGX Orin"
+    links:
+      - label: github
+        url: https://github.com/watchstep/Efficient-SLM-Inference
+
+  - key: semiconductor
+    year: 2024
+    description: "LG Aimers online hackathon (5th cohort) · Semiconductor defect detection"
+    links:
+      - label: github
+
+  - key: linq-reranking
+    year: 2023
+    title: "Retrieval-Optimized Sentence/Paragraph Embeddings"
+    description: "Industry collaboration with Linq · Experiments with first-stage BM25 retrieval and Llama 2 reranking"
+    links:
+      - label: github
+        url: https://github.com/watchstep/rerank
+
+  - key: howcan
+    year: 2023
+    description: "Boostcamp AI Tech Cohort 5 final team project · Web search–based conversational AI"
+    links:
+      - label: github
+
+  - key: movie
+    year: 2023
+    description: "Boostcamp AI Tech Cohort 5 internal competition · Movie recommendations using MovieLens"
+    links:
+      - label: github
+
+  - key: singing-voice-conversion
+    year: 2023
+    title: "Singing voice conversion with Diff-SVC"
+    description: "3rd place at YAICON 2 (Yonsei AI society contest) · Diff-SVC singing voice conversion"
+    links:
+      - label: github
+        url: https://github.com/YIEys/model
+      - label: yaicon_award
+        url: https://github.com/yonsei-YAI/yonsei-YAI
+
+  - key: hearsitter
+    year: 2023
+    description: "Real-time sound recognition for people with hearing impairments · Google Solution Challenge Global Top 10"
+    links:
+      - label: github
+      - label: award
+        url: https://developers.googleblog.com/ko/meet-the-students-using-google-technologies-to-address-the-uns-sustainability-goals-around-the-globe/
+
+  - key: jejueo-tts
+    year: 2022
+    title: "Jejueo Text-to-Speech"
+    description: "Personal project · Jejueo speech synthesis with Glow-TTS and HiFi-GAN"
+    links:
+      - label: writeup
+        url: https://blog.watchstep.site/posts/jejueo_tts/
+      - label: github
+        url: https://github.com/watchstep/glow-tts-jejueo
+
+  - key: what-is-jazz
+    year: 2022
+    title: "What Is Jazz?"
+    description: "Personal project · Jazz music player interface built with Flutter"
+    links:
+      - label: github
+        url: https://github.com/watchstep/what-is-jazz
+
+  - key: text-mining
+    year: 2022
+    description: "Yonsei University Text Information Processing team project · Social conflict topics over time"
+    links:
+      - label: github

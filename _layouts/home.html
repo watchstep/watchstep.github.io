@@ -2,8 +2,7 @@
 layout: default
 ---
 {%- comment -%}
-  One page, two tabs: Resume (default) and Career Description (#career).
-  Both tabs are rendered for both languages; CSS shows the selected tab and language.
+  Each tab is rendered in both languages; CSS shows the selected tab and language.
 {%- endcomment -%}
 {% assign langs = "ko,en" | split: "," %}
 {% for lang in langs %}
@@ -14,6 +13,9 @@ layout: default
   </div>
   <div class="view view-career">
     {% include career-body.html r=resume %}
+  </div>
+  <div class="view view-projects">
+    {% include projects-body.html r=resume %}
   </div>
 </div>
 {% endfor %}
